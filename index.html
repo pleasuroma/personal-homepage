@@ -50,6 +50,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 28px;letter-spacing
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
 .tl li:first-child{border-top:0}
+.au{display:block;margin-top:4px;font-size:13px;color:var(--mu)}.au b{color:var(--fg);font-weight:600}
 .tl span{color:var(--mu);font-size:14px}
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .ct div{background:var(--ch);border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.5}.ct a{white-space:nowrap;font-size:clamp(13px,3.9vw,15px)}@media(max-width:520px){.ct{grid-template-columns:minmax(0,1fr)}}.nw{white-space:nowrap}
@@ -172,14 +173,14 @@ const tl=[
  ['','수원 24시 삼성동물의료센터 내과 과장']];
 const pp=[
  ['2026 · Front Vet Sci','Juvenile-onset copper-associated chronic hepatitis in a Bichon Frise with marked hepatic copper accumulation and long-term follow-up'],
- ['2026 · Vet Comp Oncol','Symptom-based clinical deterioration as a patient-centred endpoint in canine urothelial carcinoma'],
- ['2026 · J Vet Intern Med','Association of baseline neutrophil-to-lymphocyte ratio with survival in dogs with azotemic chronic kidney disease'],
- ['2024 · Vet Comp Oncol','Blood neutrophil-to-lymphocyte ratio as a potential prognostic marker in dogs ≤10 kg with multicentric lymphoma'],
- ['2024 · JVS','Outbreaks of nosocomial feline calicivirus-associated virulent systemic disease in Korea (first author)'],
- ['2023 · SCI','Clinical outcomes in dogs undergoing cholecystectomy via a transverse incision: a meta-analysis of 121 animals'],
- ['2022 · SCI','Factors affecting the outcome of medical treatment in cats with obstructive ureteral stones treated with tamsulosin: 70 cases'],
- ['2013 · Korean J Vet Res','Flurbiprofen toxicity in 2 dogs'],
- ['2013','The effects of the canine type C staphylococcal enterotoxin on PBMCs from atopic and healthy dogs'],
+ ['2026 · Vet Comp Oncol','Symptom-based clinical deterioration as a patient-centred endpoint in canine urothelial carcinoma','Lim J, Kim JK, Hong YJ, <b>Park JH</b>, Kim SH, Ryu MO, Seo KW'],
+ ['2026 · J Vet Intern Med','Association of baseline neutrophil-to-lymphocyte ratio with survival in dogs with azotemic chronic kidney disease','Lee JY, Kim JK, <b>Park JH</b>, Hong YJ, Kim SH, Ryu MO, Seo KW'],
+ ['2024 · Vet Comp Oncol','Blood neutrophil-to-lymphocyte ratio as a potential prognostic marker in dogs ≤10 kg with multicentric lymphoma','Park S, Kim S, Hong YJ, <b>Park JH</b>, Han M, Lee Y, Ryu MO, Youn HY, Seo K'],
+ ['2024 · J Vet Sci','Outbreaks of nosocomial feline calicivirus-associated virulent systemic disease in Korea','<b>Park JH</b>, Lee D, Hong YJ, Hwang CY, Hyun JE'],
+ ['2023 · Vet Sci','Clinical outcomes in dogs undergoing cholecystectomy via a transverse incision: a meta-analysis of 121 animals','Chae HK, Jeong JY, Lee SY, Hwang HM, Shin KI, <b>Park JH</b>, Ji SY, Hong YJ'],
+ ['2022 · Vet Sci','Factors affecting the outcome of medical treatment in cats with obstructive ureteral stones treated with tamsulosin: 70 cases','Chae HK, Hong HJ, Lee SY, <b>Park JH</b>, Choi WJ, Oh S, Ji S, Hong YJ'],
+ ['2013 · Korean J Vet Res','Flurbiprofen toxicity in 2 dogs','Lee Y, Nam EH, Park SH, Song CY, Lee YU, Lee JM, <b>Park JH</b>, Hwang CY'],
+ ['2013 · MSc thesis, Seoul National Univ.','The effects of the canine type C staphylococcal enterotoxin on PBMCs from atopic and healthy dogs'],
  ['2024 · KSVC','Hepatic amyloidosis and secondary hepatic rupture in two cats (oral presentation)'],
  ['2019 · ACVIM','An outbreak of feline calicivirus-associated virulent systemic disease in Korea (presentation)']];
 const tk=[
@@ -204,7 +205,7 @@ const tk=[
  ['2018 · 충북대 재경임상동문회','병변과 패턴으로 진단하는 감염성 피부질환'],
  ['2017 · 충북대 성봉수의학술제','알고 보면 쉬운 피부진료']];
 const tk2=[];
-const li=a=>a.map(([x,y])=>`<li><span>${x}</span><div>${y}</div></li>`).join('');
+const li=a=>a.map(([x,y,z])=>`<li><span>${x}</span><div>${y}${z?`<small class="au">${z}</small>`:''}</div></li>`).join('');
 const fold=(id,a,n,lab)=>{document.getElementById(id).innerHTML=`<ul class="tl">${li(a.slice(0,n))}</ul>`+(a.length>n?`<details><summary class="more">더보기</summary><ul class="tl">${li(a.slice(n))}</ul></details>`:'')};
 fold('pp',pp,3,'논문·발표');fold('tk',tk.concat(tk2),3,'강의');fold('tl',tl,5,'약력');
 const io='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
