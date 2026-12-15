@@ -24,15 +24,18 @@ const OUTPUT_PATH = path.join(
 
 const FEED_BASE = "https://news.google.com/rss/search";
 
-// Each query pairs the name with a context word, so Google only returns
-// articles where both appear somewhere in the article.
+// There is more than one veterinarian named 박정훈, so a bare "박정훈 수의사"
+// query is not enough. Each query pairs the name with a word that only fits
+// this 박정훈 (his hospital, his association roles), and Google only returns
+// articles where both appear.
 const QUERIES = [
-  '"박정훈" 수의사',
-  '"박정훈" 동물병원',
   '"박정훈" 웨스턴동물의료센터',
+  '"박정훈" "웨스턴동물병원"',
   '"박정훈" 한국동물병원협회',
   '"박정훈" KAHA',
-  '"박정훈" 반려동물',
+  '"박정훈" 카하',
+  '"박정훈" 학술편찬위원장',
+  '"박정훈" 수의내분비학회',
 ];
 
 // Headlines about other people named 박정훈 (e.g. the Marine colonel, a
