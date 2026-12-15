@@ -42,7 +42,7 @@ const QUERIES = [
 // lawmaker, a ministry official). Anything matching is skipped.
 const EXCLUDE = [
   "대령", "해병", "채상병", "수사단", "군사법원", "국방",
-  "의원", "국회", "국민의힘", "민주당", "정책국장", "방역정책국장", "농식품부",
+  "검역본부", "본부장", "의원", "국회", "국민의힘", "민주당", "정책국장", "방역정책국장", "농식품부",
   "축구", "야구", "배구", "농구", "감독", "선수",
 ];
 
@@ -98,6 +98,18 @@ async function fetchQuery(query) {
   return items;
 }
 
+// Google sometimes matches the name somewhere unrelated on the page, so a new
+// article is shown only when its headline itself points to this 박정훈.
+// Anything else is still saved, with "hidden": true, so it can be reviewed
+// and switched on by hand.
+const SHOW_IF_TITLE_HAS = [
+  "박정훈", "웨스턴", "KAHA", "카하", "동물병원협회", "수의내분비",
+];
+
+function shouldShow(title) {
+  return SHOW_IF_TITLE_HAS.some((word) => title.includes(word));
+}
+
 function isExcluded(title) {
   return EXCLUDE.some((word) => title.includes(word));
 }
@@ -116,6 +128,9 @@ async function main() {
   const existing = await loadExisting();
   const seen = new Set(existing.map((it) => normalizeTitle(it.title)));
   const seenLinks = new Set(existing.map((it) => it.link));
+  // Same outlet, same day: almost always the same article under another
+  // headline (e.g. a hand-added entry).
+  const seenDay = new Set(existing.map((it) => (it.source || "") + "|" + it.publishedAt.slice(0, 10)));
 
   let fetchedAny = false;
   const fresh = [];
@@ -125,10 +140,14 @@ async function main() {
       fetchedAny = true;
       for (const it of items) {
         const key = normalizeTitle(it.title);
-        if (seen.has(key) || seenLinks.has(it.link) || isExcluded(it.title)) continue;
+        const day = (it.source || "") + "|" + it.publishedAt.slice(0, 10);
+        if (seen.has(key) || seenLinks.has(it.link) || seenDay.has(day) || isExcluded(it.title)) continue;
         seen.add(key);
         seenLinks.add(it.link);
-        fresh.push({ id: makeId(it.title, it.publishedAt), ...it, addedAt: new Date().toISOString() });
+        seenDay.add(day);
+        const item = { id: makeId(it.title, it.publishedAt), ...it, addedAt: new Date().toISOString() };
+        if (!shouldShow(it.title)) item.hidden = true;
+        fresh.push(item);
       }
     } catch (err) {
       console.error(`[${query}] ${err.message}`);
