@@ -1,0 +1,43 @@
+name: Press archive update
+
+# Every morning at 06:30 KST, collect new articles that mention 박정훈 from
+# Google News RSS and append them to press.json (see scripts/fetch-press.mjs).
+# Needs no secrets and no paid service. A push to master redeploys the site.
+
+on:
+  schedule:
+    - cron: "30 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: press-archive
+  cancel-in-progress: false
+
+jobs:
+  update-press:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Collect new articles
+        run: node scripts/fetch-press.mjs
+
+      - name: Commit and push if press.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- press.json; then
+            echo "No new articles."
+            exit 0
+          fi
+          git add press.json
+          git commit -m "chore: update press archive"
+          git pull --rebase origin master
+          git push

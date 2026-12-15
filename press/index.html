@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>언론 속 박정훈 · 기사 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@500;600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eff2ea; --paper:#e7ece1; --ink:#1c2620; --ink-soft:#55635a; --ink-faint:#85917f;
+    --line:#c7d1bd; --accent:#2b6e58; --accent-strong:#194437; --focus:#1e4e3d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121712; --paper:#171d16; --ink:#e8ede2; --ink-soft:#a7b39e; --ink-faint:#6f7b68;
+      --line:#303a2c; --accent:#5cb695; --accent-strong:#8fd6ba; --focus:#8fd6ba;
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Work Sans","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  :focus-visible{ outline:2px solid var(--focus); outline-offset:3px; }
+  .page{ max-width:880px; margin:0 auto; padding:0 24px 96px; }
+  .bar{
+    display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+    padding:22px 0 16px; border-bottom:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.06em; color:var(--ink-faint);
+  }
+  .bar a{ color:var(--accent); text-decoration:none; }
+  .bar a:hover{ text-decoration:underline; }
+  h1{
+    font-family:"Petrona",Georgia,serif; font-weight:600;
+    font-size:clamp(30px,5vw,42px); margin:44px 0 8px; letter-spacing:-.01em;
+  }
+  .sub{ color:var(--ink-soft); margin:0 0 28px; font-size:15px; }
+  .tools{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  .tools input{
+    flex:1 1 220px; min-width:0; padding:10px 12px; font:inherit; font-size:14.5px;
+    color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px;
+  }
+  .years{ display:flex; flex-wrap:wrap; gap:6px; }
+  .years button{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; padding:7px 11px; cursor:pointer;
+    background:transparent; color:var(--ink-soft); border:1px solid var(--line); border-radius:999px;
+  }
+  .years button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  .count{ font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-faint); margin:0 0 8px; }
+  table{ width:100%; border-collapse:collapse; }
+  th{
+    text-align:left; font-family:"IBM Plex Mono",monospace; font-weight:500;
+    font-size:11px; letter-spacing:.08em; color:var(--ink-faint);
+    padding:10px 8px; border-bottom:1px solid var(--ink-faint);
+  }
+  td{ padding:14px 8px; border-bottom:1px solid var(--line); vertical-align:top; font-size:15px; }
+  td.no, td.date{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint); white-space:nowrap; }
+  td.src{ color:var(--accent); font-size:13px; white-space:nowrap; }
+  td a{ color:var(--ink); text-decoration:none; line-height:1.55; }
+  td a:hover{ color:var(--accent-strong); text-decoration:underline; }
+  .empty{ color:var(--ink-faint); padding:24px 8px; }
+  .pager{ display:flex; justify-content:center; gap:6px; margin-top:24px; flex-wrap:wrap; }
+  .pager button{
+    min-width:34px; padding:6px 10px; cursor:pointer; font-family:"IBM Plex Mono",monospace; font-size:12px;
+    background:transparent; color:var(--ink-soft); border:1px solid var(--line); border-radius:6px;
+  }
+  .pager button[aria-current="page"]{ background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  @media (max-width:600px){
+    th.no, td.no, th.src, td.src{ display:none; }
+    td .m-src{ display:block; margin-top:4px; color:var(--accent); font-size:12.5px; }
+  }
+  @media (min-width:601px){ td .m-src{ display:none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <a href="../">← 박정훈 내과수의사</a>
+    <span>PRESS ARCHIVE</span>
+  </div>
+
+  <h1>언론 속 박정훈</h1>
+  <p class="sub">기사에 실린 박정훈 원장의 강의, 인터뷰, 연구 소식을 모았습니다. 매일 아침 새 기사를 찾아 추가합니다.</p>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="제목이나 매체로 찾기" aria-label="기사 검색">
+    <div class="years" id="years" role="group" aria-label="연도"></div>
+  </div>
+  <p class="count" id="count"></p>
+
+  <table>
+    <thead>
+      <tr><th class="no">번호</th><th>제목</th><th class="src">매체</th><th>날짜</th></tr>
+    </thead>
+    <tbody id="rows">
+      <tr><td class="empty" colspan="4">기사를 불러오는 중…</td></tr>
+    </tbody>
+  </table>
+  <div class="pager" id="pager"></div>
+</div>
+
+<script>
+  (function () {
+    var PER_PAGE = 15;
+    var all = [], year = "all", query = "", page = 1;
+    var rows = document.getElementById("rows");
+    var pager = document.getElementById("pager");
+    var count = document.getElementById("count");
+    var years = document.getElementById("years");
+
+    function fmt(iso) {
+      var d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function filtered() {
+      var q = query.trim().toLowerCase();
+      return all.filter(function (it) {
+        if (year !== "all" && String(new Date(it.publishedAt).getFullYear()) !== year) return false;
+        if (!q) return true;
+        return (it.title + " " + (it.source || "")).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    function renderYears() {
+      var set = {};
+      all.forEach(function (it) { set[new Date(it.publishedAt).getFullYear()] = true; });
+      var list = ["all"].concat(Object.keys(set).sort().reverse());
+      years.innerHTML = "";
+      list.forEach(function (y) {
+        var b = el("button", null, y === "all" ? "전체" : y);
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(y === year));
+        b.addEventListener("click", function () { year = y; page = 1; renderYears(); render(); });
+        years.appendChild(b);
+      });
+    }
+    function render() {
+      var list = filtered();
+      var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (page > pages) page = pages;
+      count.textContent = "총 " + list.length + "건";
+      rows.innerHTML = "";
+      if (!list.length) {
+        var tr = el("tr"); var td = el("td", "empty", "조건에 맞는 기사가 없습니다.");
+        td.colSpan = 4; tr.appendChild(td); rows.appendChild(tr);
+      }
+      list.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(function (it, i) {
+        var tr = el("tr");
+        tr.appendChild(el("td", "no", String(list.length - ((page - 1) * PER_PAGE + i))));
+        var t = el("td");
+        var a = el("a", null, it.title);
+        a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+        t.appendChild(a);
+        t.appendChild(el("span", "m-src", it.source || ""));
+        tr.appendChild(t);
+        tr.appendChild(el("td", "src", it.source || ""));
+        tr.appendChild(el("td", "date", fmt(it.publishedAt)));
+        rows.appendChild(tr);
+      });
+      pager.innerHTML = "";
+      if (pages > 1) {
+        for (var p = 1; p <= pages; p++) {
+          (function (n) {
+            var b = el("button", null, String(n));
+            b.type = "button";
+            if (n === page) b.setAttribute("aria-current", "page");
+            b.addEventListener("click", function () { page = n; render(); window.scrollTo(0, 0); });
+            pager.appendChild(b);
+          })(p);
+        }
+      }
+    }
+    document.getElementById("q").addEventListener("input", function (e) {
+      query = e.target.value; page = 1; render();
+    });
+    fetch("../press.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (data) {
+        all = (data.items || []).filter(function (it) { return !it.hidden; })
+          .sort(function (a, b) { return b.publishedAt.localeCompare(a.publishedAt); });
+        renderYears(); render();
+      })
+      .catch(function () {
+        rows.innerHTML = '<tr><td class="empty" colspan="4">기사를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</td></tr>';
+      });
+  })();
+</script>
+</body>
+</html>
