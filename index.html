@@ -1,1042 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<title>박정훈 내과수의사</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박정훈 | 소동물 내과 수의사</title>
+<meta name="description" content="소동물 내과 수의사 박정훈. 웨스턴동물의료센터 내과원장, 건국대학교 겸임교수.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  :root{
-    --bg: #eff2ea;
-    --paper: #e7ece1;
-    --surface: #e0e7d9;
-    --ink: #1c2620;
-    --ink-soft: #55635a;
-    --ink-faint: #85917f;
-    --line: #c7d1bd;
-    --accent: #2b6e58;
-    --accent-strong: #194437;
-    --amber: #b8702f;
-    --grid-line: rgba(43,110,88,0.10);
-    --focus: #1e4e3d;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg: #121712;
-      --paper: #171d16;
-      --surface: #1c2419;
-      --ink: #e8ede2;
-      --ink-soft: #a7b39e;
-      --ink-faint: #6f7b68;
-      --line: #303a2c;
-      --accent: #5cb695;
-      --accent-strong: #8fd6ba;
-      --amber: #e2a15c;
-      --grid-line: rgba(92,182,149,0.09);
-      --focus: #8fd6ba;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg: #121712;
-    --paper: #171d16;
-    --surface: #1c2419;
-    --ink: #e8ede2;
-    --ink-soft: #a7b39e;
-    --ink-faint: #6f7b68;
-    --line: #303a2c;
-    --accent: #5cb695;
-    --accent-strong: #8fd6ba;
-    --amber: #e2a15c;
-    --grid-line: rgba(92,182,149,0.09);
-    --focus: #8fd6ba;
-  }
-
-  *{ box-sizing:border-box; }
-  body{
-    margin:0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family:"Work Sans", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  h1,h2,h3{ text-wrap:balance; }
-  ::selection{ background: var(--accent); color: var(--bg); }
-  :focus-visible{ outline: 2px solid var(--focus); outline-offset: 3px; }
-
-  .page{
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 24px 96px;
-  }
-
-  /* ---------- top record bar ---------- */
-  .recordbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:12px;
-    padding: 22px 0 16px;
-    border-bottom: 1px solid var(--line);
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    color: var(--ink-faint);
-  }
-  .recordbar strong{ color: var(--ink-soft); font-weight:500; }
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;
-    padding: 56px 0 40px;
-    background-image:
-      repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px 28px);
-    background-position: 0 0;
-  }
-  .eyebrow{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 18px;
-  }
-  h1.name{
-    font-family:"Petrona", Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(40px, 6.5vw, 58px);
-    line-height: 1.05;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-  }
-  .role{
-    font-family:"Petrona", Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 21px;
-    color: var(--ink-soft);
-    margin: 0 0 28px;
-  }
-  .lede{
-    font-size: 17px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-    max-width: 46ch;
-    margin: 0;
-  }
-
-  .pulse{
-    display:block;
-    width: 100%;
-    height: auto;
-    margin-top: 34px;
-  }
-  .pulse path{
-    fill:none;
-    stroke: var(--amber);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .pulse circle{ fill: var(--amber); }
-  @media (prefers-reduced-motion: no-preference){
-    .pulse path.trace{
-      stroke-dasharray: 900;
-      stroke-dashoffset: 900;
-      animation: draw 1.6s ease-out 0.15s forwards;
-    }
-  }
-  @keyframes draw{ to{ stroke-dashoffset: 0; } }
-
-  /* ---------- section shell ---------- */
-  section{ padding: 44px 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type{ border-bottom:none; }
-
-  .field-label{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 18px;
-    display:flex;
-    align-items:center;
-    gap: 10px;
-  }
-  .field-label::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background: var(--line);
-  }
-
-  .prose p{
-    font-size: 16px;
-    line-height: 1.85;
-    color: var(--ink-soft);
-    max-width: 58ch;
-    margin: 0 0 16px;
-  }
-  .prose p:last-child{ margin-bottom:0; }
-  .prose strong{ color: var(--ink); font-weight: 600; }
-
-  /* ---------- specialties ---------- */
-  .chart{
-    display:flex;
-    flex-direction:column;
-  }
-  .chart-row{
-    display:grid;
-    grid-template-columns: 128px 1fr;
-    gap: 18px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-  }
-  .chart-row:first-child{ border-top:none; }
-  .chart-term{
-    font-family:"Petrona", Georgia, serif;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink);
-    padding-top: 1px;
-  }
-  .chart-desc{
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- timeline ---------- */
-  .timeline{ list-style:none; margin:0; padding:0; }
-  .timeline li{
-    display:grid;
-    grid-template-columns: 22px 1fr;
-    gap: 16px;
-    padding-bottom: 22px;
-    position: relative;
-  }
-  .timeline li:last-child{ padding-bottom:0; }
-  .timeline .dot{
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-top: 6px;
-    position: relative;
-  }
-  .timeline li:not(:last-child) .dot::after{
-    content:"";
-    position:absolute;
-    top: 13px; left: 4px;
-    width: 1px;
-    height: calc(100% + 20px);
-    background: var(--line);
-  }
-  .timeline h3{
-    margin: 0 0 4px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .timeline p{
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- philosophy ---------- */
-  .philosophy{
-    background: var(--paper);
-    border-radius: 4px;
-    padding: 36px 32px;
-    border-left: 2px solid var(--amber);
-  }
-  .philosophy blockquote{
-    margin:0 0 14px;
-    font-family:"Petrona", Georgia, serif;
-    font-style: italic;
-    font-size: 21px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-  .philosophy cite{
-    font-style:normal;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-
-  /* ---------- contact ---------- */
-  .form{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 28px;
-  }
-  .form-item{ min-width:0; }
-  .form-item.full{ grid-column: 1 / -1; }
-  .form-item .k{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 6px;
-  }
-  .form-item .v{
-    font-size: 15.5px;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    border-bottom: 1px dashed var(--line);
-    padding-bottom: 8px;
-    word-break: break-word;
-  }
-  .form-item .v.placeholder{ color: var(--ink-faint); }
-  .form-item .v a{ color: var(--accent); text-decoration: none; }
-  .form-item .v a:hover{ text-decoration: underline; }
-
-  /* ---------- guestbook ---------- */
-  .guestbook-form{
-    display:flex;
-    flex-direction:column;
-    gap: 12px;
-    max-width: 520px;
-    margin-bottom: 36px;
-  }
-  .guestbook-form input,
-  .guestbook-form textarea{
-    width:100%;
-    font-family:"Work Sans", inherit;
-    font-size: 15px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 10px 12px;
-  }
-  .guestbook-form input:focus,
-  .guestbook-form textarea:focus{
-    outline: none;
-    border-color: var(--accent);
-  }
-  .guestbook-form textarea{ min-height: 76px; resize: vertical; }
-  .guestbook-foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap: 12px;
-  }
-  .guestbook-note{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11.5px;
-    color: var(--ink-faint);
-  }
-  .guestbook-note.error{ color: var(--amber); }
-  .guestbook-submit{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--accent);
-    border: none;
-    border-radius: 3px;
-    padding: 10px 22px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .guestbook-submit:hover{ background: var(--accent-strong); }
-  .guestbook-submit:disabled{ opacity: 0.55; cursor: default; }
-
-  .guestbook-list{ display:flex; flex-direction:column; }
-  .guestbook-entry{
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-  }
-  .guestbook-entry:first-child{ border-top:none; }
-  .guestbook-entry .meta{
-    display:flex;
-    justify-content:space-between;
-    gap: 12px;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    color: var(--ink-faint);
-    margin-bottom: 6px;
-  }
-  .guestbook-entry .meta .name{ color: var(--accent); font-weight: 500; }
-  .guestbook-entry p{
-    margin:0;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    word-break: break-word;
-  }
-  .guestbook-empty{
-    font-size: 14.5px;
-    color: var(--ink-faint);
-    padding: 4px 0;
-  }
-
-  footer{
-    padding: 32px 0 0;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    color: var(--ink-faint);
-    display:flex;
-    justify-content:space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  @media (max-width: 480px){
-    .chart-row{ grid-template-columns: 1fr; gap: 6px; }
-    .form{ grid-template-columns: 1fr; }
-    .philosophy{ padding: 28px 20px; }
-    .news-item{ grid-template-columns: 1fr; gap: 6px; }
-  }
-
-  /* ---------- healthcare news ---------- */
-  .news-meta{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--ink-faint);
-    margin: -8px 0 20px;
-  }
-  .news-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
-  .news-item{
-    display:grid;
-    grid-template-columns: 96px 1fr;
-    gap: 16px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-  }
-  .news-item:first-child{ border-top:none; }
-  .news-tag{
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    padding-top: 2px;
-  }
-  .news-body h3{
-    margin: 0 0 4px;
-    font-family:"Petrona", Georgia, serif;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .news-body h3 a{ color: var(--ink); text-decoration:none; }
-  .news-body h3 a:hover{ text-decoration: underline; color: var(--accent-strong); }
-  .news-body .meta{
-    margin:0;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    color: var(--ink-faint);
-  }
-  .news-empty{
-    font-size: 14.5px;
-    color: var(--ink-faint);
-    padding: 4px 0;
-  }
-  .news-summary{
-    margin: 8px 0 0;
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-  }
-  .news-analysis{ margin-top: 10px; }
-  .news-analysis > summary{
-    cursor: pointer;
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-  }
-  .news-analysis > summary::-webkit-details-marker{ display:none; }
-  .news-analysis > summary::before{
-    content: "▸";
-    font-size: 10px;
-  }
-  .news-analysis[open] > summary::before{ content: "▾"; }
-  .news-analysis-body{
-    margin-top: 12px;
-    padding-left: 14px;
-    border-left: 1px solid var(--line);
-  }
-  .news-analysis-body h4{
-    margin: 0 0 6px;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    font-weight: 500;
-  }
-  .news-analysis-body h4 + ul{ margin-bottom: 14px; }
-  .news-analysis-body ul{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .news-analysis-body li{
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-  }
-  .news-analysis-body li:last-child{ margin-bottom: 0; }
-  .news-analysis-body .party{
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .news-caveat{
-    margin: 22px 0 0;
-    font-family:"IBM Plex Mono", monospace;
-    font-size: 11px;
-    line-height: 1.7;
-    color: var(--ink-faint);
-  }
-  /* ---------- press (middle-right card) ---------- */
-  .split{ border-bottom: 1px solid var(--line); }
-  .press-card{ padding: 44px 0; border-top: 1px solid var(--line); }
-  .press-list{ list-style:none; margin:0; padding:0; }
-  .press-list li{ padding: 12px 0; border-top: 1px solid var(--line); }
-  .press-list li:first-child{ border-top:none; padding-top: 0; }
-  .press-list a{
-    color: var(--ink); text-decoration:none;
-    font-size: 15px; line-height: 1.55; font-weight: 500;
-    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
-  }
-  .press-list a:hover{ text-decoration: underline; color: var(--accent-strong); }
-  .press-list .meta{
-    margin-top: 4px;
-    font-family:"IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.03em;
-    color: var(--ink-faint);
-  }
-  .press-list .meta .src{ color: var(--accent); }
-  .press-empty{ font-size: 14px; color: var(--ink-faint); }
-  .press-more{
-    display:inline-block; margin-top: 16px;
-    font-family:"IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.06em;
-    color: var(--accent); text-decoration:none;
-  }
-  .press-more:hover{ color: var(--accent-strong); text-decoration: underline; }
-  @media (min-width: 1160px){
-    .split{
-      display:grid;
-      grid-template-columns: minmax(0,1fr) 300px;
-      gap: 48px;
-      margin: 0 -174px;
-    }
-    .press-card{ align-self:start; position: sticky; top: 24px; border-top: none; }
-    .press-card-inner{ border-left: 1px solid var(--line); padding-left: 28px; }
-  }
-  /* ---------- instagram grid ---------- */
-  .ig-section[hidden]{ display:none; }
-  .ig-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .ig-grid a{ display:block; position:relative; aspect-ratio: 1 / 1; overflow:hidden; background: var(--surface); border: 1px solid var(--line); }
-  .ig-grid img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .3s ease; }
-  .ig-grid a:hover img{ transform: scale(1.04); }
-  .ig-grid .ig-badge{ position:absolute; top:6px; right:6px; font-family:"IBM Plex Mono", monospace; font-size:10px; letter-spacing:.04em; color:#fff; background: rgba(0,0,0,.45); padding: 2px 6px; }
-  .ig-more{ display:inline-block; margin-top: 16px; font-family:"IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--accent); text-decoration:none; }
-  .ig-more:hover{ color: var(--accent-strong); text-decoration: underline; }
+:root{color-scheme:light dark;--bg:light-dark(#eceef2,#0e1424);--sf:light-dark(#f8f9fb,#161e31);--fg:light-dark(#141d33,#e3e7ef);--mu:light-dark(#5d6577,#98a1b3);--ln:light-dark(#cfd4de,#2a3449);--ch:light-dark(#dfe3ea,#1e2840);--nv:light-dark(#1c2a4a,#3a4f7d);--pt:light-dark(#e0a030,#f0b444)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto}
+nav b{font-weight:700;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mu);font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--fg)}
+.hero{background:#1c2a4a;color:#e9ecf2}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:min(78vh,560px);padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
+.hero .en{color:#98a1b3;margin:0 0 22px;font-size:15px}
+.hero .role{font-size:clamp(17px,2.2vw,20px);margin:0 0 14px;font-weight:600}
+.hero .lede{color:#c9cfdb;margin:0;max-width:30em}
+.hero svg{width:100%;height:auto;display:block}
+.hero .ecg{fill:none;stroke:#98a1b3;stroke-width:2;stroke-linejoin:round}
+.hero .dot{fill:#e0a030}
+section{padding:64px 0;border-bottom:1px solid var(--ln)}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 28px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;font-size:17px;color:var(--nv)}
+:root[data-theme=dark] .card h3{color:#c9d3ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card h3{color:#c9d3ea}}
+.card p{margin:0;color:var(--mu);font-size:15px}
+.press{list-style:none;margin:0;padding:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.press li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 22px;border-top:1px solid var(--ln)}
+.press li:first-child{border-top:0}
+.press a{text-decoration:none;font-weight:600}
+.press a:hover{text-decoration:underline;text-decoration-color:var(--pt);text-underline-offset:4px}
+.press small{color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.new{display:inline-block;background:var(--pt);color:#1c1606;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.more{display:inline-block;margin-top:16px;color:var(--mu);font-size:15px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
+.tl li:first-child{border-top:0}
+.tl span{color:var(--mu);font-size:14px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ct div{background:var(--ch);border-radius:12px;padding:18px 20px}
+.ct span{display:block;color:var(--mu);font-size:13px;margin-bottom:4px}
+.note{color:var(--mu);font-size:13px;margin-top:14px}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}details[open] summary{display:none}
+.ig{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ig[hidden]{display:none}.ig a{display:block;aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--ch)}.ig img{width:100%;height:100%;object-fit:cover;display:block}
+.card .lt{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln);font-size:13px}.card .lt a{text-decoration:none;color:var(--fg)}.card .lt a:hover{text-decoration:underline;text-decoration-color:var(--pt)}.card .lt small{display:block;color:var(--mu)}
+.sub{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 4px}#recent{margin-bottom:28px}#recent a{text-decoration:none}#recent a:hover{text-decoration:underline;text-decoration-color:var(--pt)}#recent small{color:var(--mu);font-size:13px}
+footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
+@media(max-width:720px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.press li{grid-template-columns:minmax(0,1fr)}nav a.x{display:none}}
 </style>
+</head>
+<body>
+<nav><div class="w"><b>박정훈</b><a href="#work">하는 일</a><a href="#press">기록</a><a href="#papers" class="x">논문·강의</a><a href="#career" class="x">약력</a><a href="#contact">연락</a></div></nav>
 
-<div class="page">
-
-  <div class="recordbar">
-    <span>SMALL ANIMAL INTERNAL MEDICINE</span>
-    <span>RECORD NO. <span id="visit-count" style="font-variant-numeric: tabular-nums;">······</span></span>
+<header class="hero"><div class="w">
+  <div>
+    <h1>박정훈</h1>
+    <p class="en">Junghoon Park, DVM, MS, PhD(c)</p>
+    <p class="role">소동물 내과 수의사 · 웨스턴동물의료센터 내과원장</p>
+    <p class="lede">개와 고양이의 내과 질환을 진료하고, 진료에서 배운 것을 동료 수의사와 보호자에게 나눕니다.</p>
   </div>
+  <svg viewBox="0 0 480 220" role="img" aria-label="심전도 파형">
+    <polyline class="ecg" points="0,130 70,130 82,122 94,130 120,130 132,142 146,40 160,170 172,130 214,130 232,112 252,130 300,130 312,122 324,130 350,130 362,142 376,40 390,170 402,130 444,130 462,112 480,130"/>
+    <circle class="dot" cx="376" cy="40" r="6"/>
+  </svg>
+</div></header>
 
-  <header class="hero">
-    <p class="eyebrow">내과 전문 수의사</p>
-    <h1 class="name">박정훈</h1>
-    <p class="role">Junghoon Park, DVM, MS, PhD(c)</p>
-    <p class="lede">
-      심장, 신장, 내분비 질환을 중심으로 반려동물의 내과 진료를 맡고 있습니다.
-      겉으로 드러난 증상보다 그 아래 놓인 원인을 먼저 살피는 진료를 지향합니다.
-    </p>
+<section id="work"><div class="w">
+  <h2>하는 일</h2>
+  <div class="grid" id="roles"></div>
+</div></section>
 
-    <svg class="pulse" viewBox="0 0 700 90" preserveAspectRatio="none" role="img" aria-label="심전도 파형이 발자국 모양으로 이어지는 장식 그래픽">
-      <path class="trace" d="M0 45 H210 L230 45 L245 12 L262 78 L278 20 L292 45 L320 45
-        Q334 45 336 32 Q338 22 348 22 Q358 22 360 34 Q362 45 376 45
-        Q388 45 390 36 Q392 30 398 30 Q404 30 406 38 Q408 45 420 45 H700" />
-      <circle cx="230" cy="45" r="2.4"></circle>
-    </svg>
-  </header>
+<section id="press"><div class="w">
+  <h2>언론 속 박정훈</h2>
+  <ul class="press" id="plist"></ul>
+  <a class="more" href="press/">전체 기사 보기 →</a>
+</div></section>
 
-  <div class="split">
-    <div class="split-main">
-  <section>
-    <p class="field-label">소개</p>
-    <div class="prose">
-      <p>
-        수의과대학을 졸업한 뒤 대형 동물병원 내과에서 다년간 임상 경험을 쌓았습니다.
-        검사 결과 한 줄, 수치 하나까지 놓치지 않으려 하며, <strong>보호자가 알아들을 수 있는 말로 설명하는 것</strong>도
-        진료의 일부라고 생각합니다.
-      </p>
-      <p>
-        만성질환은 하루아침에 좋아지지 않는다는 것을 알기에, 장기적인 관리 계획을 보호자와 함께 세우고
-        재진마다 그 계획을 다시 점검하는 방식으로 진료합니다.
-      </p>
-    </div>
-  </section>
+<section id="papers"><div class="w">
+  <h2>논문·발표</h2>
+  <ul class="tl" id="pp"></ul>
+</div></section>
 
-  <section>
-    <p class="field-label">의료계 주요 뉴스</p>
-    <p class="news-meta" id="news-meta">매일 아침 8시 이전, 수의사·의사·약사·치과의사의 주요 현안 뉴스 4건을 갱신합니다.</p>
-    <ul class="news-list" id="news-list">
-      <li class="news-empty" id="news-empty">뉴스를 불러오는 중…</li>
-    </ul>
-  </section>
+<section id="talks"><div class="w">
+  <h2>강의</h2>
+  <ul class="tl" id="tk"></ul>
+  <details><summary class="more">강의 더 보기</summary><ul class="tl" id="tk2"></ul></details>
+</div></section>
 
-  <section>
-    <p class="field-label">전문 분야</p>
-    <div class="chart">
-      <div class="chart-row">
-        <div class="chart-term">심장내과</div>
-        <div class="chart-desc">판막질환, 심근병증 등 심장질환의 진단과 약물 관리</div>
-      </div>
-      <div class="chart-row">
-        <div class="chart-term">신장·비뇨기내과</div>
-        <div class="chart-desc">만성 신부전, 요로결석, 방광염 등 비뇨기계 질환</div>
-      </div>
-      <div class="chart-row">
-        <div class="chart-term">내분비내과</div>
-        <div class="chart-desc">당뇨병, 갑상선·부신 질환 등 호르몬 관련 질환</div>
-      </div>
-      <div class="chart-row">
-        <div class="chart-term">소화기내과</div>
-        <div class="chart-desc">만성 구토·설사, 췌장염 등 소화기계 질환</div>
-      </div>
-    </div>
-  </section>
-
-    </div>
-    <aside class="press-card" aria-labelledby="press-title">
-      <div class="press-card-inner">
-        <p class="field-label" id="press-title">언론 속 박정훈</p>
-        <ul class="press-list" id="press-list">
-          <li class="press-empty">기사를 불러오는 중…</li>
-        </ul>
-        <a class="press-more" href="press/">전체 기사 보기 →</a>
-      </div>
-    </aside>
+<section id="content"><div class="w">
+  <h2>콘텐츠</h2>
+  <div class="grid">
+    <div class="card"><h3>인스타그램 @vet.jpark</h3><p>보호자를 위한 반려동물 건강 이야기.</p><a class="more" id="ig-more" href="https://www.instagram.com/vet.jpark/">인스타그램 보기 →</a></div>
   </div>
+  <ul class="ig" id="ig" hidden></ul>
+</div></section>
 
-  <section class="ig-section" id="ig-section" hidden>
-    <p class="field-label">인스타그램</p>
-    <ul class="ig-grid" id="ig-grid"></ul>
-    <a class="ig-more" id="ig-more" href="https://www.instagram.com/vet.jpark/" target="_blank" rel="noopener noreferrer">@vet.jpark 더 보기 →</a>
-  </section>
+<section id="career"><div class="w">
+  <h2>약력</h2>
+  <div id="recent-wrap" hidden><h3 class="sub">최근 활동</h3><ul class="tl" id="recent"></ul><h3 class="sub">이력</h3></div>
+  <ul class="tl" id="tl"></ul>
+</div></section>
 
-  <section>
-    <p class="field-label">약력</p>
-    <ul class="timeline">
-      <li>
-        <span class="dot"></span>
-        <div>
-          <h3>수의사 면허 취득</h3>
-          <p>수의과대학 졸업 및 수의사 국가고시 합격</p>
-        </div>
-      </li>
-      <li>
-        <span class="dot"></span>
-        <div>
-          <h3>내과 임상 수련</h3>
-          <p>동물병원 내과에서 인턴 및 전공의 과정 수료</p>
-        </div>
-      </li>
-      <li>
-        <span class="dot"></span>
-        <div>
-          <h3>내과 진료 담당</h3>
-          <p>현재 소동물 내과 진료를 전담하고 있습니다</p>
-        </div>
-      </li>
-    </ul>
-  </section>
+<section id="contact" style="border-bottom:0"><div class="w">
+  <h2>연락</h2>
+  <div class="ct">
+    <div><span>병원</span>웨스턴동물의료센터</div>
+    <div><span>주소</span>서울시 마포구 신촌로 110</div>
+    <div><span>진료 시간</span>일요일 – 금요일 09:00 – 17:30</div>
+    <div><span>강의·인터뷰 문의</span><a href="mailto:pleasuroma@gmail.com">pleasuroma@gmail.com</a></div>
+  </div>
+</div></section>
 
-  <section>
-    <p class="field-label">진료 철학</p>
-    <div class="philosophy">
-      <blockquote>“동물은 아프다고 말하지 못합니다.<br>그래서 더 꼼꼼히, 더 자주 들여다봐야 한다고 생각합니다.”</blockquote>
-      <cite>— 박정훈</cite>
-    </div>
-  </section>
-
-  <section>
-    <p class="field-label">연락처</p>
-    <div class="form">
-      <div class="form-item full">
-        <p class="k">병원</p>
-        <p class="v">웨스턴동물의료센터</p>
-      </div>
-      <div class="form-item full">
-        <p class="k">이메일</p>
-        <p class="v placeholder">example@email.com</p>
-      </div>
-      <div class="form-item full">
-        <p class="k">주소</p>
-        <p class="v">서울시 마포구 신촌로 110</p>
-      </div>
-      <div class="form-item full">
-        <p class="k">진료 시간</p>
-        <p class="v">일요일 – 금요일 09:00 – 17:30</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <p class="field-label">방명록</p>
-    <form class="guestbook-form" id="guestbook-form">
-      <input type="text" name="name" placeholder="이름" maxlength="40" required autocomplete="name">
-      <textarea name="message" placeholder="남기고 싶은 말을 적어주세요" maxlength="500" required></textarea>
-      <div class="guestbook-foot">
-        <p class="guestbook-note" id="guestbook-note">남기신 이름과 메시지는 이 페이지에 공개됩니다.</p>
-        <button type="submit" class="guestbook-submit">남기기</button>
-      </div>
-    </form>
-    <div class="guestbook-list" id="guestbook-list">
-      <p class="guestbook-empty" id="guestbook-empty">아직 남겨진 메시지가 없습니다. 첫 메시지를 남겨보세요.</p>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 박정훈</span>
-    <span>Small Animal Internal Medicine</span>
-  </footer>
-
-</div>
+<footer><div class="w">© 박정훈 · J.Park Lab</div></footer>
 
 <script>
-  // ---- daily healthcare news (news.json is refreshed every morning by
-  // .github/workflows/daily-news.yml — see scripts/fetch-news.mjs) ----
-  (function () {
-    var list = document.getElementById("news-list");
-    var meta = document.getElementById("news-meta");
-    var metaDefault = meta ? meta.textContent : "";
-
-    function formatDate(iso) {
-      try {
-        return new Date(iso).toLocaleString("ko-KR", {
-          year: "numeric", month: "2-digit", day: "2-digit",
-          hour: "2-digit", minute: "2-digit"
-        });
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function showMessage(text) {
-      if (!list) return;
-      list.innerHTML = "";
-      var li = document.createElement("li");
-      li.className = "news-empty";
-      li.textContent = text;
-      list.appendChild(li);
-    }
-
-    function buildClaimList(entries, valueKey) {
-      var ul = document.createElement("ul");
-      entries.forEach(function (entry) {
-        var li = document.createElement("li");
-        var party = document.createElement("span");
-        party.className = "party";
-        party.textContent = entry.party + " — ";
-        li.appendChild(party);
-        li.appendChild(document.createTextNode(entry[valueKey]));
-        ul.appendChild(li);
-      });
-      return ul;
-    }
-
-    function buildAnalysis(analysis) {
-      if (!analysis) return null;
-      var surface = analysis.surfaceClaims || [];
-      var hidden = analysis.hiddenMotives || [];
-      if (!surface.length && !hidden.length) return null;
-
-      var details = document.createElement("details");
-      details.className = "news-analysis";
-      var summary = document.createElement("summary");
-      summary.textContent = "심층 분석";
-      details.appendChild(summary);
-
-      var wrap = document.createElement("div");
-      wrap.className = "news-analysis-body";
-
-      if (surface.length) {
-        var h1 = document.createElement("h4");
-        h1.textContent = "표면적 주장";
-        wrap.appendChild(h1);
-        wrap.appendChild(buildClaimList(surface, "claim"));
-      }
-      if (hidden.length) {
-        var h2 = document.createElement("h4");
-        h2.textContent = "드러나지 않는 동기 (추론)";
-        wrap.appendChild(h2);
-        wrap.appendChild(buildClaimList(hidden, "motive"));
-      }
-
-      details.appendChild(wrap);
-      return details;
-    }
-
-    function render(data) {
-      var items = (data && data.items) || [];
-      if (!items.length) {
-        showMessage("표시할 뉴스가 없습니다.");
-        return;
-      }
-      list.innerHTML = "";
-      items.forEach(function (item) {
-        var li = document.createElement("li");
-        li.className = "news-item";
-
-        var tag = document.createElement("span");
-        tag.className = "news-tag";
-        tag.textContent = item.professionLabel || "";
-
-        var body = document.createElement("div");
-        body.className = "news-body";
-
-        var h3 = document.createElement("h3");
-        var a = document.createElement("a");
-        a.href = item.link;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = item.title;
-        h3.appendChild(a);
-
-        var metaP = document.createElement("p");
-        metaP.className = "meta";
-        metaP.textContent = [item.source, formatDate(item.publishedAt)].filter(Boolean).join(" · ");
-
-        body.appendChild(h3);
-        body.appendChild(metaP);
-
-        if (item.summary) {
-          var summaryP = document.createElement("p");
-          summaryP.className = "news-summary";
-          summaryP.textContent = item.summary;
-          body.appendChild(summaryP);
-        }
-
-        var analysis = buildAnalysis(item.analysis);
-        if (analysis) body.appendChild(analysis);
-
-        li.appendChild(tag);
-        li.appendChild(body);
-        list.appendChild(li);
-      });
-
-      if (items.some(function (item) { return item.analysis; })) {
-        var caveat = document.createElement("p");
-        caveat.className = "news-caveat";
-        caveat.textContent =
-          "'드러나지 않는 동기'는 보도된 사실이 아니라 이해관계 구조에서 도출한 추론입니다.";
-        list.parentNode.appendChild(caveat);
-      }
-
-      if (meta && data && data.generatedAt) {
-        meta.textContent = metaDefault + " (최종 갱신: " + formatDate(data.generatedAt) + ")";
-      }
-    }
-
-    if (list) {
-      fetch("news.json", { cache: "no-store" })
-        .then(function (res) {
-          if (!res.ok) throw new Error("news fetch failed");
-          return res.json();
-        })
-        .then(render)
-        .catch(function () {
-          showMessage("뉴스를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.");
-        });
-    }
-  })();
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roles=[
+ ['진료','웨스턴동물의료센터 내과원장. 심장, 신장·비뇨기, 내분비, 소화기 질환을 주로 봅니다.'],
+ ['교육','건국대학교 겸임교수. 수의사와 예비 수의사 대상 강의를 합니다.'],
+ ['학회·협회','한국동물병원협회(KAHA) 학술위원장, 한국수의내분비학회 학술위원장.'],
+ ['편집','협회지 KAHA Connect 편집위원장.']];
+document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+const fmt=d=>{const x=new Date(d);return isNaN(x)?'':`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
+fetch('press.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const v=(d.items||[]).filter(i=>!i.hidden).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
+ const wk=Date.now()-7*864e5;
+ document.getElementById('plist').innerHTML=v.slice(0,5).map(i=>`<li><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}${new Date(i.publishedAt)>wk?'<span class="new">NEW</span>':''}</a><small>${esc(i.source||'')} · ${fmt(i.publishedAt)}</small></li>`).join('');
+ const kw=['선임','임명','위촉','취임','수상','위원장','강연','강의','연자','발표','출연','발대식','개최'];
+ const act=v.filter(i=>kw.some(k=>i.title.includes(k))).slice(0,5);
+ if(act.length){const r=document.getElementById('recent');r.innerHTML=act.map(i=>`<li><span>${fmt(i.publishedAt).slice(0,7)}</span><div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a> <small>${esc(i.source||'')}</small></div></li>`).join('');document.getElementById('recent-wrap').hidden=false}
+}).catch(()=>{document.getElementById('press').hidden=true});
+fetch('instagram.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const it=(d.items||[]).slice(0,6);if(!it.length)return;
+ const g=document.getElementById('ig');
+ g.innerHTML=it.map(p=>`<li><a href="${esc(p.permalink)}" target="_blank" rel="noopener"><img src="${esc(p.image)}" alt="${esc(p.caption||'인스타그램 게시물')}" loading="lazy"></a></li>`).join('');
+ g.hidden=false;
+ if(d.username){const m=document.getElementById('ig-more');m.href='https://www.instagram.com/'+encodeURIComponent(d.username)+'/';m.textContent='@'+d.username+' 더 보기 →'}
+}).catch(()=>{});
+const tl=[
+ ['2023 – 현재','건국대학교 수의과대학 내과학 겸임교수'],
+ ['2016 – 현재','웨스턴동물의료센터 내과 원장'],
+ ['현재','한국동물병원협회 학술위원장 · KAHA Connect 편집위원장, 한국수의내분비학회 학술위원장'],
+ ['2023','대한수의사회 고래질병특별위원'],
+ ['2019','네이버 동물공감 자문위원'],
+ ['2014 – 2016','서울대학교 수의내과학 박사과정 수료'],
+ ['2012 – 2014','서울대학교 수의내과학 석사, 서울대학교 부속동물병원 내과 진료수의사'],
+ ['2014','미국 노스캐롤라이나 주립대학교 부속동물병원 연수'],
+ ['2014','한국임상수의학회 춘계 우수 학술발표상'],
+ ['2009 – 2012','육군 수의장교, 군견교육대 진료실 내과과장'],
+ ['2009','충북대학교 수의과대학 졸업'],
+ ['','수원 24시 삼성동물의료센터 내과 과장']];
+const pp=[
+ ['2024 · JVS','Outbreaks of nosocomial feline calicivirus-associated virulent systemic disease in Korea'],
+ ['2023 · SCI','Clinical outcomes in dogs undergoing cholecystectomy via a transverse incision: a meta-analysis of 121 animals'],
+ ['2022 · SCI','Factors affecting the outcome of medical treatment in cats with obstructive ureteral stones'],
+ ['2024 · 한국임상수의학회','Hepatic amyloidosis and secondary hepatic rupture in two cats (구두 발표)'],
+ ['2019 · ACVIM','An outbreak of feline calicivirus-associated virulent systemic disease in Korea (발표)'],
+ ['2014 · 한국임상수의학회','아토피 개에서 SEC가 PBMC에 미치는 영향 (발표)']];
+const tk=[
+ ['2023 · 경기도수의사회','고양이 비대성 심근병증 진단 및 치료전략'],
+ ['2023 · 웨스턴아카데미','심부전 환자의 약물관리: 이뇨제, 어떻게 조절할 것인가'],
+ ['한국고양이수의사회','고양이 빈혈의 원인 감별'],
+ ['한국동물병원협회','늘어나는 바베시아 감염, 쉽게 진단하고 치료하기'],
+ ['2022 · 경기북부컨퍼런스','부신피질호르몬저하증'],
+ ['아이해듀','이첨판 판막변성 stage D 환자의 관리전략']];
+const tk2=[
+ ['아이해듀','개와 다른 고양이 심근병증, 제대로 이해하고 처방하기'],
+ ['아이해듀','고양이 심근병증, 수명을 늘리기 위한 실전 관리'],
+ ['아이해듀','성공적인 심장질환 관리, 폐성고혈압의 모든 것'],
+ ['2021 · 아이해듀','바베시아, 진단부터 완치까지'],
+ ['부산시수의사회','늘어나는 바베시아 감염, 쉽게 진단하고 치료하기'],
+ ['라이브벳','개의 심장진료 시작하기'],
+ ['2020 · 아이해듀','아토피질환 정복하기 · 감염성 피부질환 정복하기'],
+ ['웨스턴 기본과정','감염성 피부질환 · 외이염 · 심장진료 시작하기'],
+ ['2019 · 웨스턴동물의료센터','만성신질환, 신장결석'],
+ ['2018 · 충북대 재경임상동문회','병변과 패턴으로 진단하는 감염성 피부질환'],
+ ['2017 · 충북대 성봉수의학술제','알고 보면 쉬운 피부진료']];
+const li=a=>a.map(([x,y])=>`<li><span>${x}</span><div>${y}</div></li>`).join('');
+document.getElementById('pp').innerHTML=li(pp);
+document.getElementById('tk').innerHTML=li(tk);
+document.getElementById('tk2').innerHTML=li(tk2);
+document.getElementById('tl').innerHTML=li(tl);
+}
 </script>
-<script>
-  // ---- press card: latest articles from press.json (updated every morning
-  // by .github/workflows/press.yml; full archive lives at /press/) ----
-  (function () {
-    var list = document.getElementById("press-list");
-    if (!list) return;
-    function fmt(iso) {
-      var d = new Date(iso);
-      if (isNaN(d)) return "";
-      return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
-    }
-    function empty(text) {
-      list.innerHTML = "";
-      var li = document.createElement("li");
-      li.className = "press-empty";
-      li.textContent = text;
-      list.appendChild(li);
-    }
-    fetch("press.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (data) {
-        var items = (data.items || []).filter(function (it) { return !it.hidden; }).slice(0, 5);
-        if (!items.length) return empty("아직 등록된 기사가 없습니다.");
-        list.innerHTML = "";
-        items.forEach(function (it) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer";
-          a.textContent = it.title;
-          var meta = document.createElement("div");
-          meta.className = "meta";
-          var src = document.createElement("span");
-          src.className = "src";
-          src.textContent = it.source || "";
-          meta.appendChild(src);
-          meta.appendChild(document.createTextNode((it.source ? " · " : "") + fmt(it.publishedAt)));
-          li.appendChild(a); li.appendChild(meta);
-          list.appendChild(li);
-        });
-      })
-      .catch(function () { empty("기사를 불러오지 못했습니다."); });
-  })();
-</script>
-
-<script>
-  // ---- instagram grid: latest @vet.jpark posts from instagram.json (updated
-  // by .github/workflows/instagram.yml). Stays hidden until posts exist. ----
-  (function () {
-    var section = document.getElementById("ig-section");
-    var grid = document.getElementById("ig-grid");
-    if (!section || !grid) return;
-    fetch("instagram.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (data) {
-        var items = (data.items || []).slice(0, 6);
-        if (!items.length) return;
-        items.forEach(function (it) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = it.permalink; a.target = "_blank"; a.rel = "noopener noreferrer";
-          a.setAttribute("aria-label", it.caption || "인스타그램 게시물");
-          var img = document.createElement("img");
-          img.src = it.image; img.alt = it.caption || "인스타그램 게시물"; img.loading = "lazy";
-          a.appendChild(img);
-          if (it.type === "VIDEO") {
-            var b = document.createElement("span"); b.className = "ig-badge"; b.textContent = "REELS"; a.appendChild(b);
-          } else if (it.type === "CAROUSEL_ALBUM") {
-            var c = document.createElement("span"); c.className = "ig-badge"; c.textContent = "+"; a.appendChild(c);
-          }
-          li.appendChild(a); grid.appendChild(li);
-        });
-        if (data.username) {
-          var more = document.getElementById("ig-more");
-          more.href = "https://www.instagram.com/" + encodeURIComponent(data.username) + "/";
-          more.textContent = "@" + data.username + " 더 보기 →";
-        }
-        section.hidden = false;
-      })
-      .catch(function () {});
-  })();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-  // Supabase는 이 파일이 실제 웹 호스팅(Vercel, Netlify, GitHub Pages 등)에
-  // 올라가 있을 때만 응답합니다. Claude Artifact 미리보기에서는 외부 네트워크
-  // 요청이 막혀 있어 아래 카운터가 동작하지 않습니다.
-  (function () {
-    var SUPABASE_URL = "https://aanzuovgmskpvrdaiydj.supabase.co";
-    var SUPABASE_KEY = "sb_publishable_icU6F0n6PzSI3N8dBVK74Q_soVq9N9M";
-
-    if (!window.supabase || !window.supabase.createClient) return;
-    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    var countEl = document.getElementById("visit-count");
-    sb.rpc("increment_site_views").then(function (res) {
-      if (res.error || typeof res.data !== "number" || !countEl) return;
-      countEl.textContent = String(res.data).padStart(6, "0");
-    });
-
-    // ---- guestbook ----
-    var form = document.getElementById("guestbook-form");
-    var list = document.getElementById("guestbook-list");
-    var empty = document.getElementById("guestbook-empty");
-    var note = document.getElementById("guestbook-note");
-    var noteDefault = note ? note.textContent : "";
-
-    function formatDate(iso) {
-      return new Date(iso).toLocaleString("ko-KR", {
-        year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
-
-    function renderEntries(entries) {
-      if (!list) return;
-      list.querySelectorAll(".guestbook-entry").forEach(function (n) { n.remove(); });
-      if (!entries || !entries.length) {
-        if (empty) empty.hidden = false;
-        return;
-      }
-      if (empty) empty.hidden = true;
-      entries.forEach(function (entry) {
-        var item = document.createElement("div");
-        item.className = "guestbook-entry";
-        var meta = document.createElement("div");
-        meta.className = "meta";
-        var name = document.createElement("span");
-        name.className = "name";
-        name.textContent = entry.name;
-        var date = document.createElement("span");
-        date.textContent = formatDate(entry.created_at);
-        meta.appendChild(name);
-        meta.appendChild(date);
-        var msg = document.createElement("p");
-        msg.textContent = entry.message;
-        item.appendChild(meta);
-        item.appendChild(msg);
-        list.appendChild(item);
-      });
-    }
-
-    function loadEntries() {
-      sb.from("guestbook").select("name, message, created_at")
-        .order("created_at", { ascending: false }).limit(50)
-        .then(function (res) {
-          if (res.error) return;
-          renderEntries(res.data);
-        });
-    }
-
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = form.name.value.trim();
-        var message = form.message.value.trim();
-        if (!name || !message) return;
-        var btn = form.querySelector(".guestbook-submit");
-        btn.disabled = true;
-        if (note) { note.textContent = "등록하는 중…"; note.classList.remove("error"); }
-        sb.from("guestbook").insert({ name: name, message: message }).then(function (res) {
-          btn.disabled = false;
-          if (res.error) {
-            if (note) { note.textContent = "등록에 실패했습니다. 잠시 후 다시 시도해주세요."; note.classList.add("error"); }
-            return;
-          }
-          form.reset();
-          if (note) { note.textContent = noteDefault; note.classList.remove("error"); }
-          loadEntries();
-        });
-      });
-    }
-
-    loadEntries();
-    sb.channel("guestbook-live")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "guestbook" }, loadEntries)
-      .subscribe();
-  })();
-</script>
+</body>
+</html>
