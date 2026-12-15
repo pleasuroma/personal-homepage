@@ -52,7 +52,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 28px;letter-spacing
 .tl li:first-child{border-top:0}
 .tl span{color:var(--mu);font-size:14px}
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.ct div{background:var(--ch);border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.5}.ct a{overflow-wrap:anywhere;word-break:break-all}.nw{white-space:nowrap}
+.ct div{background:var(--ch);border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.5}.ct a{white-space:nowrap;font-size:clamp(13px,3.9vw,15px)}@media(max-width:520px){.ct{grid-template-columns:minmax(0,1fr)}}.nw{white-space:nowrap}
 .ct span{display:block;color:var(--mu);font-size:13px;margin-bottom:4px}
 .note{color:var(--mu);font-size:13px;margin-top:14px}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}details[open] summary{display:none}
@@ -122,7 +122,7 @@ footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
   <div class="ct">
     <div><span>병원</span>웨스턴동물의료센터</div>
     <div><span>주소</span>서울시 마포구 <span class="nw" style="display:inline;margin:0;font-size:inherit;color:inherit">신촌로 110</span></div>
-    <div><span>진료 시간</span>일요일 – 금요일<br>09:00 – 17:30</div>
+    <div><span>진료 시간</span>일요일 – 금요일<br>10:00 – 17:30</div>
     <div><span>강의·인터뷰 문의</span><a href="mailto:pleasuroma@gmail.com">pleasuroma@gmail.com</a></div>
   </div>
 </div></section>
@@ -135,7 +135,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const roles=[
  ['진료','웨스턴동물의료센터 내과원장. 중증 환자, 여러 질환이 겹친 복합 질환, 기존 치료에 잘 반응하지 않는 난치성 질환의 내과 진료를 맡고 있습니다.'],
  ['교육','건국대학교 수의과대학 겸임교수로 예비 수의사를 가르치고, 수의사 연수교육과 학회, 온라인 강의에서 진료 현장의 경험을 나눕니다. 아는 것을 나누는 일에서 가장 큰 보람을 느낍니다.'],
- ['학회·협회','한국동물병원협회(KAHA) 학술위원장, 한국수의내분비학회 학술위원장.'],
+ ['학회·협회','한국동물병원협회(KAHA) 학술위원장, 한국수의내분비학회(KAVE) 학술위원장.'],
  ['편집','협회지 KAHA Connect 편집위원장.']];
 document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
 const fmt=d=>{const x=new Date(d);return isNaN(x)?'':`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
@@ -157,7 +157,7 @@ fetch('instagram.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 const tl=[
  ['2023 – 현재','건국대학교 수의과대학 내과학 겸임교수'],
  ['2016 – 현재','웨스턴동물의료센터 내과 원장'],
- ['현재','한국동물병원협회 학술위원장 · KAHA Connect 편집위원장, 한국수의내분비학회 학술위원장'],
+ ['현재','한국동물병원협회 학술위원장 · KAHA Connect 편집위원장, 한국수의내분비학회(KAVE) 학술위원장'],
  ['2023','대한수의사회 고래질병특별위원'],
  ['2023','심장판막성형술(V-Clamp) practical training course 이수'],
  ['2020 – 2022','유튜브 의학채널 "비온뒤" 구냥오래살개 방송'],
