@@ -136,7 +136,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const roles=[
  ['진료','웨스턴동물의료센터 내과원장. 중증 환자, 여러 질환이 겹친 복합 질환, 기존 치료에 잘 반응하지 않는 난치성 질환의 내과 진료를 맡고 있습니다.'],
  ['교육','건국대학교 수의과대학 겸임교수로 예비 수의사를 가르치고, 수의사 연수교육과 학회, 온라인 강의에서 진료 현장의 경험을 나눕니다. 아는 것을 나누는 일에서 가장 큰 보람을 느낍니다.'],
- ['학회·협회','한국동물병원협회(KAHA) 학술위원장, 한국수의내분비협회(KAVE) 학술위원장.'],
+ ['학회·협회','한국동물병원협회(KAHA) 학술편찬위원장, 한국수의내분비협회(KAVE) 학술위원장.'],
  ['편집','협회지 KAHA Connect 편집위원장.']];
 document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
 const fmt=d=>{const x=new Date(d);return isNaN(x)?'':`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
@@ -158,7 +158,7 @@ fetch('instagram.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 const tl=[
  ['2026','아시아소동물수의사회(FASAVA) Congress 조직위원회 부위원장'],
  ['2026 – 현재','한국수의내분비협회(KAVE) 학술위원장'],
- ['2025 – 현재','한국동물병원협회 학술위원장 · KAHA Connect 편집위원장'],
+ ['2025 – 현재','한국동물병원협회(KAHA) 학술편찬위원장 · KAHA Connect 편집위원장'],
  ['2023 – 현재','건국대학교 수의과대학 내과학 겸임교수'],
  ['2016 – 현재','웨스턴동물의료센터 내과 원장'],
  ['2024 – 현재','한국수의심장협회(KCVS) 정회원'],
