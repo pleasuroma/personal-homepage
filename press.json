@@ -31,7 +31,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBlZ0ZFZS0tRGVXbHNpeTZwRmJWd0dLZDZ5M2lLOEk0RHo0VTRVWVAyVzlWUDZJUzUxc256dTllYXVvVkczOFd2cE5EMkl1R0NWekNXMU9CV3dKQQ?oc=5",
       "source": "데일리벳",
       "publishedAt": "2026-12-08T23:55:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "bf138f571d65",
@@ -58,28 +59,12 @@
       "addedAt": "2026-12-15T00:52:56.235Z"
     },
     {
-      "id": "77324bd474bf",
-      "title": "2027 KAHA 컨퍼런스 연자 공개 모집 ‘Call For Speaker’, 박정훈 학술편찬위원장 “현장 중심 강의를 기다립니다”",
-      "link": "https://www.dailyvet.co.kr/news/academy/298685",
-      "source": "데일리벳",
-      "publishedAt": "2026-10-02T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "b8b073ce665f",
       "title": "충북대 수의대 재경임상동문회, 이남순 교수·박정훈 원장 초청 심장세미나 개최",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XS3NKci1nTWVJTmExanp1OXF4SWZQR2otSndzWEMydURGdHdiMmV6dWdTY0N0Q2RLSEZJWXZwcjJaemVTaklobGhwaS05aUkyQmJLa2dIMFZQdw?oc=5",
       "source": "데일리벳",
       "publishedAt": "2026-09-16T07:00:00.000Z",
       "addedAt": "2026-12-15T00:52:55.750Z"
-    },
-    {
-      "id": "fbf2515ff6b0",
-      "title": "충북대 수의대 재경임상동문회 심장질환 세미나, 박정훈 원장 ‘개와 고양이의 심부전 관리 팁’ 강연",
-      "link": "https://www.dailyvet.co.kr/news/college/297313",
-      "source": "데일리벳",
-      "publishedAt": "2026-09-16T00:00:00.000Z",
-      "manual": true
     },
     {
       "id": "a05e86895945",
@@ -130,14 +115,6 @@
       "addedAt": "2026-12-15T00:52:56.235Z"
     },
     {
-      "id": "e7d1c74da4df",
-      "title": "KAHA 보호자용 매거진 ‘카하 커넥트’ 창간, 박정훈 학술편찬위원장 인터뷰",
-      "link": "https://www.dailyvet.co.kr/news/association/281461",
-      "source": "데일리벳",
-      "publishedAt": "2026-04-24T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "e42152f95815",
       "title": "한국동물병원협회 무료 온라인 강의 ‘월간 카하’ 개시, 박정훈 원장 빈혈 진단 강의 예정",
       "link": "https://www.chuksannews.co.kr/news/article.html?no=271141",
@@ -162,28 +139,12 @@
       "addedAt": "2026-12-15T00:52:56.235Z"
     },
     {
-      "id": "6e6f95c982ec",
-      "title": "제22회 KAHA 컨퍼런스 후기, 박정훈 학술편찬위원장 내과 패널라운딩 진행",
-      "link": "https://www.dailyvet.co.kr/news/academy/274450",
-      "source": "데일리벳",
-      "publishedAt": "2026-02-25T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "9264bada12eb",
       "title": "동물병원협회 KAHA·반려동물행동의학협회 KABA 업무협약",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90RlJROUVnUHp1UHNkVWZWQkFJNHVNYVRUMGJnVG5raG13M1BNbTFqTWFaT012anNqVkhiSFhlYzJyNzl6LUEybnY3dHJ3cTNDTjJUTXZRcW5IUQ?oc=5",
       "source": "데일리벳",
       "publishedAt": "2026-02-22T08:00:00.000Z",
       "addedAt": "2026-12-15T00:52:56.235Z"
-    },
-    {
-      "id": "e876f03b3af9",
-      "title": "한국동물병원협회–반려동물행동의학협회 업무협약 체결",
-      "link": "https://www.dailyvet.co.kr/news/academy/274077",
-      "source": "데일리벳",
-      "publishedAt": "2026-02-22T00:00:00.000Z",
-      "manual": true
     },
     {
       "id": "56c7b71a225d",
@@ -194,20 +155,13 @@
       "addedAt": "2026-12-15T00:52:55.750Z"
     },
     {
-      "id": "df2d2f15b231",
-      "title": "해외 수의사들, 웨스턴동물의료센터 뇌신경센터 견학",
-      "link": "https://www.news1.kr/industry/general-industry/5968534",
-      "source": "뉴스1",
-      "publishedAt": "2025-11-07T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "bd847108c53f",
       "title": "“이제는 동물보호에서 복지로”…제1회 동물보호의 날 행사 개최",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtdDRkb1I2NEl1Q1kxZFFzMkdJNVU4MG5PR2hqZTNuaEFFZklCakJ0amhiaVdXR2E2alhGZ3QxOHRUY3pzSGxQbjFBSG9BblFPSFQzWnVSaV94ZnYtcU40YUM2ajBfV1Rs0gFsQVVfeXFMUHliN0hzaW9qcXpaaHJjU0lUa2dzOW5IU21qdjRjSDJydXJESThrTGZmTUd0SEtOckFSWnplcWxnaUVkM0NMbFdhRE96SXdMZGJSTFZYdDdvako4Vlpxb2JUaXFNQzZfdExJbGFW?oc=5",
       "source": "뉴스드림",
       "publishedAt": "2025-09-29T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "c6cb43e9cdc8",
@@ -223,7 +177,8 @@
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9WZjFQMUhqZ3c4Yk1fTUlvTEd5UUN0RXhGUUZ3cG9GZFFnQ0VGN3N6X00yVVBJRkZhMGx4TGc3YkxOT2FVY3ZkVjdwd3JvbWt5RVBsMDdjMUI0V3hqTk5XQzJRUVA?oc=5",
       "source": "뉴스1",
       "publishedAt": "2025-08-19T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "8088eb59fc9b",
@@ -240,14 +195,6 @@
       "source": "데일리벳",
       "publishedAt": "2025-07-07T07:00:00.000Z",
       "addedAt": "2026-12-15T00:52:56.235Z"
-    },
-    {
-      "id": "dc7b0b3f7ef5",
-      "title": "KAHA 17대 집행부 실행이사진 인터뷰, 박정훈 학술편찬위원장",
-      "link": "https://www.dailyvet.co.kr/news/association/253384",
-      "source": "데일리벳",
-      "publishedAt": "2025-07-07T00:00:00.000Z",
-      "manual": true
     },
     {
       "id": "d2bf49ae4542",
@@ -271,7 +218,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAteHpqcWZ4bE1GUTZjbE12WnFJVXZkemJfN1dWZ1NubkJDLXM3T1ZuVnFSZ05rb1dfcExpeElnd2VSRk9NV3BmRHBhS0NQT3lGcGtNWnZMN05WZw?oc=5",
       "source": "데일리벳",
       "publishedAt": "2025-05-26T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "a8e0ba16d4b0",
@@ -279,7 +227,8 @@
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5yNXJ5c0V5d1pic1V5a0tPcjJUTHVqOUxIc2huN3RFcnFqQ3F4aHVKZVpDejljZERIZGxCTGpacHdkcjFMR254NW8zdW5WZFJxWWJwVE5raldZUzkwUkZHNkQ4VW0?oc=5",
       "source": "뉴스1",
       "publishedAt": "2025-05-19T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "ed1107673514",
@@ -287,7 +236,8 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBoUjJFUkdhZkxjbFR5WDlVMW1KMGk3YW5UQjNUb3hPNGt6eHdMTjRSQVB3M3ZaQ0ZoeDVpTEU2eUduYWZGaW5vUy15TGJDaDdJOFpaZVp0V2cwWjg?oc=5",
       "source": "세계비즈",
       "publishedAt": "2024-11-25T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "0fad373a552a",
@@ -295,7 +245,8 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfZUpBT3RfVWRFSTRfS3FUWlZFcDhBWlpxZ0VsdjJxVGVjWmhvdzgzLXUyWEZkWTJzb20zX3NwSm9RZkRJUV9GNTBpVlZEeE5xVlQ1UlZMUXlPZHVrS3pGZV9TNlpMcW80dXc?oc=5",
       "source": "고대신문",
       "publishedAt": "2024-11-11T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "6b76087b08be",
@@ -306,20 +257,13 @@
       "addedAt": "2026-12-15T00:52:55.750Z"
     },
     {
-      "id": "43ab80f19c76",
-      "title": "국내 집단 발병 고양이 칼리시바이러스 감염증(FCV-VSD) 의무기록 분석 연구",
-      "link": "https://www.dailyvet.co.kr/news/academy/219379",
-      "source": "데일리벳",
-      "publishedAt": "2024-08-05T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "502e5a02d017",
       "title": "저년차 수의사를 위한 ‘온라인 임상수의사 베이직 코스’ 오픈",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1cmpmd1h2Y0huX2pSajhWbWZTdy1IcGJ2OFdGaFNSNG9Iclp0ZjZfOTVlVTNzamluYlJMS2lxbEcyLUJPaS1XWDVLNGh1Nkd6WDNmTmhNRE0tdw?oc=5",
       "source": "데일리벳",
       "publishedAt": "2024-05-10T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "6a44fc63fab8",
@@ -327,7 +271,8 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1iRG8xeXBoa0hicWw5NkRsSjEtQWhlOThmTmFwQTAtRFRyYlBLWUNjZWZmR3ZkNDNtU2YzSlE0bU1fUDV1dkxza05CdEFlU1JHQ1JacWFaREdPYjhCa21aUVRhVl83U0dmaXc?oc=5",
       "source": "뉴스펫",
       "publishedAt": "2024-03-20T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "3e8a9786cde6",
@@ -351,7 +296,8 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vRGNjMVMwb1dLUE9WdVFPaWZ3WGhoSGwtSEljallTVGgydG9Qc0xJV2FkeHBiOTNKenlyWEdhcHlLWGxHSnZ6eDNFQTBFVWRYckVLWkc2YU1vOGhDa2tJ?oc=5",
       "source": "데일리벳",
       "publishedAt": "2023-04-27T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "2601df035d24",
@@ -359,7 +305,8 @@
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPdW9SeU5CdnJscTlFWG03dlJpWEppUEU0R1E2OXZ5d25ua1NhQzQwYzhfZS1UZGo4QnRYTy12bmpkb0VCOXhEdW96b21Sanl6Y3VxT0pJOGoyZnExSnVJYnZJcHpKVHZVSTNwUE1pVmJaZw?oc=5",
       "source": "데일리벳",
       "publishedAt": "2022-12-27T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "d5ffec3817f7",
@@ -367,7 +314,8 @@
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9nYUtOTzQ1eWxYNVllSjhkQ3BJcEJMZ1h4RUtmWEFreTRyX0hUcVdwcVJqNmJDMzJRcm1qbjhKSVFIZ1doZV9YWjRmTVlOMU9pQ1ZVU2trN3hfMWFIRVJLVVlnQkVlUk9J?oc=5",
       "source": "내외방송",
       "publishedAt": "2022-04-02T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "bfb8e8aa2242",
@@ -375,7 +323,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9PY1RRa1ZkU1FQRGdGWWhncHotWlB5R25EN0U5SWoyQW1CdHFMOUVEUDZ4dXg2eFpSZFFleG9ESTJDRFR0VEdpTC1CSFlTZmpqd2hnVV9mNlY?oc=5",
       "source": "데일리벳",
       "publishedAt": "2022-03-30T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "dafff3e97279",
@@ -383,7 +332,8 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5BTm1kaC12blVlY29pMHNJa0RfclJzcFB0ZUFoSEprSnZLMmRmdGR4NnJKSGI1UEUzQXRrYVdsaE9GeTFOLU9VYThrN0szVVBkYno3RzNYSlVDWEo3Mk9B?oc=5",
       "source": "데일리벳",
       "publishedAt": "2021-11-25T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "8bdc46fbd7e7",
@@ -394,20 +344,13 @@
       "addedAt": "2026-12-15T00:52:55.750Z"
     },
     {
-      "id": "4bf4200c8e1e",
-      "title": "2021 KAHA 온라인 컨퍼런스, ‘개의 바베시아 감염 실전관리 팁’ 강연",
-      "link": "https://www.dailyvet.co.kr/news/academy/152475",
-      "source": "데일리벳",
-      "publishedAt": "2021-08-27T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "2fd161c1f6fb",
       "title": "[그것이 알고싶냐] 강아지 무좀, 사람에게 옮을까?",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaRVVuNWZUNHpEb1NFRE96SjF3SXoyejhIaTlfb3dwZzJENU55Wk9wNXJxS0Jkb1hGdy1nZFBvQ0Q0OURlRGVMUnB3YnpiQklMVnlqZjh1MVExOTZleXhqNWg4dmxYNnJsZEVSLQ?oc=5",
       "source": "매경헬스",
       "publishedAt": "2020-11-04T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "e290f7cb80e0",
@@ -415,7 +358,8 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0zRW9GZjFUOXRlekZfTVpwOWhBbGRYTXhvUkNkanF2ZS1RUDVsV1QwSjJzeXZMeHEwOUZEeElpbkQ3dURQOFdPRVBvM3ktVjc5cjFoN0RDOUJlQ2NDdWlZ?oc=5",
       "source": "데일리벳",
       "publishedAt": "2020-08-12T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "9caa7bc47d87",
@@ -423,7 +367,8 @@
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB6bnRZQlRISmVFQlRlOGVIRGtqZWlSb0xlWm1OOTc0aG0wTkxHMERnTVQ3N281RElGRjVSSU9XTlU5c0daRHl4djhWQlkta0l1QjNRTQ?oc=5",
       "source": "여성동아",
       "publishedAt": "2020-07-09T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "dbe09ac8616e",
@@ -431,7 +376,8 @@
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMFNqSHFKejRoYm5pcDRUczNqdzhpWklCYWMyd2ZjUXZGUERfN2lVZ1dhdjIzZTZCbjhjMk5MdTJ6S0hHbTBuemdYbDBLV2hQdE9EbzJWeDBQWDFfZkRWS0twaEQxM0o1bEF5OU5SLXZJblJOMVNCazM5NUhpeDNCV01iTUc3d19Nc2ZHYVlPbkc5YTRJY25Ed0x3U0g2b0xWekxWOU9iaGN3akR0c3NOcWFyNzJiVWlHNnlXWnZheXBXNlZPQy0zWEF4dnFtX0lZd1hF?oc=5",
       "source": "데일리벳",
       "publishedAt": "2020-07-07T01:36:33.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "6b8a9a37697e",
@@ -442,20 +388,13 @@
       "addedAt": "2026-12-15T00:52:56.235Z"
     },
     {
-      "id": "422aba6f4467",
-      "title": "국내 고양이 고병원성 칼리시바이러스 감염증 주의",
-      "link": "https://www.dailyvet.co.kr/news/practice/companion-animal/117919",
-      "source": "데일리벳",
-      "publishedAt": "2019-08-16T00:00:00.000Z",
-      "manual": true
-    },
-    {
       "id": "1ecc11de4c17",
       "title": "대구경북 유일한 동물화장장 `청도 하얀민들레 장례식장` 가보니…",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE96UG8wOXJvSjk1Vm5ndHZlR3Y5V0dvNklleHVwTGNNbnU4YXozQUxoVGhCOWhOakt4YTFpdlJyY0VmeUhOVUlVNkRtVkRNNzlrN0NELVN2cmlScWtkVGNuWGd3?oc=5",
       "source": "매일신문",
       "publishedAt": "2018-11-11T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "266b3a16d7b2",
@@ -463,7 +402,8 @@
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5uaG1wNDM1QzdfOURGb3c4NHZVamZQOU4tN2JNbGRxTlY5ei1tTzl5T0QwMTlKQlZFN2dQRkJSTHFPRnYwcEtOOEIwYk40c1htUlZB?oc=5",
       "source": "데일리벳",
       "publishedAt": "2018-08-06T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "09bd9f8e39e2",
@@ -471,7 +411,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1jYThvOVRxNXQ4TExTaHZQQVhsakNxQlZYZUhrTFlRU2JOU2t0WklGMDgzUVE1RkZqWlZKUWtWOGhRYU9lVjIza3MxbXhIeGdZendZTmg3NWs?oc=5",
       "source": "데일리벳",
       "publishedAt": "2017-12-22T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "c907ee0a136e",
@@ -479,7 +420,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HNjkwWkhRenotWExCUVJNajJZZGhUTUxmLWJZQ3FraUhzVlYxOEQ2VkxtUFVrOHNldzBOc25xREJrLTU0WkU5VTUwRkZ1dy1Xc0FZZGZXdUI?oc=5",
       "source": "데일리벳",
       "publishedAt": "2017-11-06T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     },
     {
       "id": "e1f632f4e4eb",
@@ -495,7 +437,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5rVjk4R2dPN1VBNTd3MTFXS290U1JrS2lTR1NJTjhHdVdSNk1CWkRVS0dyTlJKWGczcGxvR2Vkb095dWRUeXBHdklGX0xPOV9mVU1RVEgyZkg?oc=5",
       "source": "데일리벳",
       "publishedAt": "2015-05-26T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.235Z"
+      "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
     },
     {
       "id": "922a2cb0a7be",
@@ -503,7 +446,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB3aDdRdlU0Zmw5WFh1QTduNVQySWZ2Y3ktQWVSTUxKUGEtaGktMVVWLXhDUGxpQkJ5RUdlSzNPekZQbU1YWi03d1VCVkU0MTZnRzZMSUpBeDg?oc=5",
       "source": "데일리벳",
       "publishedAt": "2014-09-22T07:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.751Z"
+      "addedAt": "2026-12-15T00:52:55.751Z",
+      "hidden": true
     },
     {
       "id": "079393e5c426",
@@ -511,7 +455,8 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfajNqekY4bEVOWHZvd2xDTlh2UDBTZ01adVRaZHlZLTdjWTdFRW9ld0VONVU5RUZZX2tYanViUlpqQjl6RmhPdGNpWFVjRmVlTDJ4clRFbnNMdw?oc=5",
       "source": "데일리벳",
       "publishedAt": "2014-01-28T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
     }
   ]
 }
