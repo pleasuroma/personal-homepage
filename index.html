@@ -39,6 +39,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 28px;letter-spacing
 :root[data-theme=dark] .card h3{color:#c9d3ea}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card h3{color:#c9d3ea}}
 .card p{margin:0;color:var(--mu);font-size:15px}
+.rl{list-style:none;margin:0;padding:0;color:var(--mu);font-size:15px}.rl li{padding:6px 0;border-top:1px solid var(--ln)}.rl li:first-child{border-top:0;padding-top:0}
 .press{list-style:none;margin:0;padding:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
 .press li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 22px;border-top:1px solid var(--ln)}
 .press li:first-child{border-top:0}
@@ -89,6 +90,7 @@ footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
 
 <section id="work"><div class="w">
   <h2>하는 일</h2>
+  <p class="intro">17년째 개와 고양이의 내과 진료를 하고 있습니다. 오래 해온 일이지만, 아픈 아이가 회복해 걸어 나가는 모습은 여전히 좋습니다.</p>
   <div class="grid" id="roles"></div>
 </div></section>
 
@@ -113,7 +115,6 @@ footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
 
 <section id="career"><div class="w">
   <h2>약력</h2>
-  <p class="intro">17년째 개와 고양이의 내과 진료를 하고 있습니다. 지금은 중증·복합·난치성 질환을 주로 맡고, 진료에서 얻은 경험을 강의와 글로 나눕니다.</p>
   <div id="recent-wrap" hidden><h3 class="sub">최근 활동</h3><ul class="tl" id="recent"></ul><h3 class="sub">이력</h3></div>
   <div id="tl"></div>
 </div></section>
@@ -134,11 +135,10 @@ footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roles=[
- ['진료','웨스턴동물의료센터 내과원장. 중증 환자, 여러 질환이 겹친 복합 질환, 기존 치료에 잘 반응하지 않는 난치성 질환의 내과 진료를 맡고 있습니다.'],
- ['교육','건국대학교 수의과대학 겸임교수로 예비 수의사를 가르치고, 수의사 연수교육과 학회, 온라인 강의에서 진료 현장의 경험을 나눕니다. 아는 것을 나누는 일에서 가장 큰 보람을 느낍니다.'],
- ['학회·협회','한국동물병원협회(KAHA) 학술편찬위원장, 한국수의내분비협회(KAVE) 학술위원장.'],
- ['편집','협회지 KAHA Connect 편집위원장.']];
-document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+ ['진료','웨스턴동물의료센터 내과원장. 여러 질환이 겹쳐 있거나 기존 치료에 반응하지 않는 아이들을 주로 맡고 있습니다.'],
+ ['교육','건국대학교 수의과대학 겸임교수. 예비 수의사와 동료 수의사에게 진료실에서 배운 것을 전합니다. 아는 것을 나누는 일에서 보람을 느낍니다.'],
+ ['학회·협회',['한국동물병원협회(KAHA) 학술편찬위원장','협회지 KAHA Connect 편집위원장','한국수의내분비협회(KAVE) 학술위원장','2026 FASAVA Congress 조직위원회 부위원장']]];
+document.getElementById('roles').innerHTML=roles.map(([t,d])=>`<div class="card"><h3>${t}</h3>${Array.isArray(d)?`<ul class="rl">${d.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${d}</p>`}</div>`).join('');
 const fmt=d=>{const x=new Date(d);return isNaN(x)?'':`${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
 fetch('press.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const v=(d.items||[]).filter(i=>!i.hidden).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
