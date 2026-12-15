@@ -499,6 +499,41 @@
     line-height: 1.7;
     color: var(--ink-faint);
   }
+  /* ---------- press (middle-right card) ---------- */
+  .split{ border-bottom: 1px solid var(--line); }
+  .press-card{ padding: 44px 0; border-top: 1px solid var(--line); }
+  .press-list{ list-style:none; margin:0; padding:0; }
+  .press-list li{ padding: 12px 0; border-top: 1px solid var(--line); }
+  .press-list li:first-child{ border-top:none; padding-top: 0; }
+  .press-list a{
+    color: var(--ink); text-decoration:none;
+    font-size: 15px; line-height: 1.55; font-weight: 500;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .press-list a:hover{ text-decoration: underline; color: var(--accent-strong); }
+  .press-list .meta{
+    margin-top: 4px;
+    font-family:"IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.03em;
+    color: var(--ink-faint);
+  }
+  .press-list .meta .src{ color: var(--accent); }
+  .press-empty{ font-size: 14px; color: var(--ink-faint); }
+  .press-more{
+    display:inline-block; margin-top: 16px;
+    font-family:"IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.06em;
+    color: var(--accent); text-decoration:none;
+  }
+  .press-more:hover{ color: var(--accent-strong); text-decoration: underline; }
+  @media (min-width: 1160px){
+    .split{
+      display:grid;
+      grid-template-columns: minmax(0,1fr) 300px;
+      gap: 48px;
+      margin: 0 -174px;
+    }
+    .press-card{ align-self:start; position: sticky; top: 24px; border-top: none; }
+    .press-card-inner{ border-left: 1px solid var(--line); padding-left: 28px; }
+  }
 </style>
 
 <div class="page">
@@ -525,6 +560,8 @@
     </svg>
   </header>
 
+  <div class="split">
+    <div class="split-main">
   <section>
     <p class="field-label">소개</p>
     <div class="prose">
@@ -569,6 +606,18 @@
       </div>
     </div>
   </section>
+
+    </div>
+    <aside class="press-card" aria-labelledby="press-title">
+      <div class="press-card-inner">
+        <p class="field-label" id="press-title">언론 속 박정훈</p>
+        <ul class="press-list" id="press-list">
+          <li class="press-empty">기사를 불러오는 중…</li>
+        </ul>
+        <a class="press-more" href="press/">전체 기사 보기 →</a>
+      </div>
+    </aside>
+  </div>
 
   <section>
     <p class="field-label">약력</p>
@@ -801,6 +850,50 @@
     }
   })();
 </script>
+<script>
+  // ---- press card: latest articles from press.json (updated every morning
+  // by .github/workflows/press.yml; full archive lives at /press/) ----
+  (function () {
+    var list = document.getElementById("press-list");
+    if (!list) return;
+    function fmt(iso) {
+      var d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    }
+    function empty(text) {
+      list.innerHTML = "";
+      var li = document.createElement("li");
+      li.className = "press-empty";
+      li.textContent = text;
+      list.appendChild(li);
+    }
+    fetch("press.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (data) {
+        var items = (data.items || []).filter(function (it) { return !it.hidden; }).slice(0, 5);
+        if (!items.length) return empty("아직 등록된 기사가 없습니다.");
+        list.innerHTML = "";
+        items.forEach(function (it) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = it.title;
+          var meta = document.createElement("div");
+          meta.className = "meta";
+          var src = document.createElement("span");
+          src.className = "src";
+          src.textContent = it.source || "";
+          meta.appendChild(src);
+          meta.appendChild(document.createTextNode((it.source ? " · " : "") + fmt(it.publishedAt)));
+          li.appendChild(a); li.appendChild(meta);
+          list.appendChild(li);
+        });
+      })
+      .catch(function () { empty("기사를 불러오지 못했습니다."); });
+  })();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
   // Supabase는 이 파일이 실제 웹 호스팅(Vercel, Netlify, GitHub Pages 등)에
