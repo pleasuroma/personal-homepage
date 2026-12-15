@@ -534,6 +534,15 @@
     .press-card{ align-self:start; position: sticky; top: 24px; border-top: none; }
     .press-card-inner{ border-left: 1px solid var(--line); padding-left: 28px; }
   }
+  /* ---------- instagram grid ---------- */
+  .ig-section[hidden]{ display:none; }
+  .ig-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ig-grid a{ display:block; position:relative; aspect-ratio: 1 / 1; overflow:hidden; background: var(--surface); border: 1px solid var(--line); }
+  .ig-grid img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .3s ease; }
+  .ig-grid a:hover img{ transform: scale(1.04); }
+  .ig-grid .ig-badge{ position:absolute; top:6px; right:6px; font-family:"IBM Plex Mono", monospace; font-size:10px; letter-spacing:.04em; color:#fff; background: rgba(0,0,0,.45); padding: 2px 6px; }
+  .ig-more{ display:inline-block; margin-top: 16px; font-family:"IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--accent); text-decoration:none; }
+  .ig-more:hover{ color: var(--accent-strong); text-decoration: underline; }
 </style>
 
 <div class="page">
@@ -618,6 +627,12 @@
       </div>
     </aside>
   </div>
+
+  <section class="ig-section" id="ig-section" hidden>
+    <p class="field-label">인스타그램</p>
+    <ul class="ig-grid" id="ig-grid"></ul>
+    <a class="ig-more" id="ig-more" href="https://www.instagram.com/vet.jpark/" target="_blank" rel="noopener noreferrer">@vet.jpark 더 보기 →</a>
+  </section>
 
   <section>
     <p class="field-label">약력</p>
@@ -887,6 +902,44 @@
         });
       })
       .catch(function () { empty("기사를 불러오지 못했습니다."); });
+  })();
+</script>
+
+<script>
+  // ---- instagram grid: latest @vet.jpark posts from instagram.json (updated
+  // by .github/workflows/instagram.yml). Stays hidden until posts exist. ----
+  (function () {
+    var section = document.getElementById("ig-section");
+    var grid = document.getElementById("ig-grid");
+    if (!section || !grid) return;
+    fetch("instagram.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (data) {
+        var items = (data.items || []).slice(0, 6);
+        if (!items.length) return;
+        items.forEach(function (it) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = it.permalink; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.setAttribute("aria-label", it.caption || "인스타그램 게시물");
+          var img = document.createElement("img");
+          img.src = it.image; img.alt = it.caption || "인스타그램 게시물"; img.loading = "lazy";
+          a.appendChild(img);
+          if (it.type === "VIDEO") {
+            var b = document.createElement("span"); b.className = "ig-badge"; b.textContent = "REELS"; a.appendChild(b);
+          } else if (it.type === "CAROUSEL_ALBUM") {
+            var c = document.createElement("span"); c.className = "ig-badge"; c.textContent = "+"; a.appendChild(c);
+          }
+          li.appendChild(a); grid.appendChild(li);
+        });
+        if (data.username) {
+          var more = document.getElementById("ig-more");
+          more.href = "https://www.instagram.com/" + encodeURIComponent(data.username) + "/";
+          more.textContent = "@" + data.username + " 더 보기 →";
+        }
+        section.hidden = false;
+      })
+      .catch(function () {});
   })();
 </script>
 

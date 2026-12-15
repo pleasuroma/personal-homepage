@@ -1,0 +1,45 @@
+name: Instagram feed update
+
+# Four times a day, copy the latest @vet.jpark posts into instagram.json
+# (see scripts/fetch-instagram.mjs). Needs the repository secret IG_TOKEN.
+# Free: official Instagram API + GitHub Actions. A push redeploys the site.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-feed
+  cancel-in-progress: false
+
+jobs:
+  update-instagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch latest posts
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node scripts/fetch-instagram.mjs
+
+      - name: Commit and push if posts changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A instagram.json instagram
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: update instagram feed"
+          git pull --rebase origin master
+          git push
