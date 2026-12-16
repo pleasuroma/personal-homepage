@@ -71,12 +71,18 @@ nav{transition:box-shadow .3s}nav.sh{box-shadow:0 6px 24px rgba(14,20,36,.12)}
 @keyframes rot{from{transform:rotate(0)}to{transform:rotate(70deg)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+.rq{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;max-width:720px}
+.rq label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.rq input[type=text],.rq input[type=tel],.rq input[type=email]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--fg)}
+.rq .full{grid-column:1/-1}.rq .agree{font-size:13px;color:var(--mu);line-height:1.6}.rq .agree input{margin-right:6px;vertical-align:-2px}
+.rq button{font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:var(--nv);color:#fff;cursor:pointer}.rq button:disabled{opacity:.5;cursor:default}
+.rq .msg{font-size:14px;margin-left:12px}.rq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
 @media(max-width:720px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.press li{grid-template-columns:minmax(0,1fr)}nav a.x{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="w"><b>박정훈</b><a href="#work">하는 일</a><a href="#press">기록</a><a href="#papers" class="x">논문·강의</a><a href="#career" class="x">약력</a><a href="#contact">연락</a></div></nav>
+<nav><div class="w"><b>박정훈</b><a href="#work">하는 일</a><a href="#press">기록</a><a href="#papers" class="x">논문·강의</a><a href="#career" class="x">약력</a><a href="#record">진료기록 받기</a><a href="#contact">연락</a></div></nav>
 
 <header class="hero"><div class="w">
   <div>
@@ -118,6 +124,22 @@ footer{padding:36px 0 48px;color:var(--mu);font-size:13px}
   <h2>약력</h2>
   <div id="recent-wrap" hidden><h3 class="sub">최근 활동</h3><ul class="tl" id="recent"></ul><h3 class="sub">이력</h3></div>
   <div id="tl"></div>
+</div></section>
+
+<section id="record"><div class="w">
+  <h2>진료기록 받기</h2>
+  <p class="intro">웨스턴동물의료센터에서 진료받은 보호자님께 최근 진료 안내를 메일로 보내드립니다. 병원에 등록된 정보와 맞는지 확인한 뒤 보내드려요.</p>
+  <form class="rq" id="rq" novalidate>
+    <div><label for="rq-owner">보호자 성함</label><input type="text" id="rq-owner" name="ownerName" autocomplete="name" maxlength="30" required></div>
+    <div><label for="rq-pet">환자(반려동물) 이름</label><input type="text" id="rq-pet" name="patientName" maxlength="30" required></div>
+    <div><label for="rq-phone">병원에 등록한 휴대폰 번호</label><input type="tel" id="rq-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="16" required></div>
+    <div><label for="rq-email">받으실 이메일</label><input type="email" id="rq-email" name="email" autocomplete="email" maxlength="120" required></div>
+    <div class="hp" aria-hidden="true"><label for="rq-web">비워 두세요</label><input type="text" id="rq-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="full agree"><label style="display:inline;color:inherit;font-size:inherit"><input type="checkbox" id="rq-ok" required>개인정보 수집·이용에 동의합니다.</label><br>
+      수집 항목: 보호자 성함, 환자 이름, 휴대폰 번호, 이메일 · 목적: 보호자 확인과 진료 안내 메일 발송, 병원 보호자 정보에 이메일 등록 · 보유 기간: 병원 진료기록 보관 기간 동안</div>
+    <div class="full"><button type="submit" id="rq-btn">진료기록 요청</button><span class="msg" id="rq-msg" role="status"></span></div>
+  </form>
+  <p class="note">병원에 등록된 정보와 맞지 않으면 메일이 가지 않습니다. 진료 안내 링크는 메일을 받은 날부터 30일 동안 열어 보실 수 있습니다.</p>
 </div></section>
 
 <section id="contact" style="border-bottom:0"><div class="w">
@@ -225,6 +247,23 @@ const io='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:
 const reveal=root=>{if(!io)return;root.querySelectorAll('section h2,section .sub,.card,.press,.two>div,#tl,#recent,.ct>div,.ig,.more').forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(sib%4)*90+'ms';el.classList.add('rv');io.observe(el)})};
 reveal(document);
 const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>8),{passive:true});
+}
+
+{
+const f=document.getElementById('rq'),m=document.getElementById('rq-msg'),b=document.getElementById('rq-btn');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  if(!d.ownerName.trim()||!d.patientName.trim()||d.phone.replace(/\D/g,'').length<9||!/^\S+@\S+\.\S+$/.test(d.email.trim())){m.textContent='네 칸을 모두 정확히 적어 주세요.';return}
+  if(!document.getElementById('rq-ok').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
+  b.disabled=true;m.textContent='보내는 중…';
+  try{
+    const r=await fetch('https://vet-voice-chart.vercel.app/api/public/record-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){m.textContent=j.message||'요청이 접수되었습니다.';f.reset()}else{m.textContent=j.error||'잠시 뒤 다시 시도해 주세요.'}
+  }catch{m.textContent='연결에 실패했습니다. 잠시 뒤 다시 시도해 주세요.'}
+  b.disabled=false;
+});
 }
 </script>
 </body>
