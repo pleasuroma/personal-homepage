@@ -19,6 +19,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const JSON_PATH = path.join(ROOT, "instagram.json");
 const IMG_DIR = path.join(ROOT, "instagram");
 const API = "https://graph.instagram.com";
+const FB_API = "https://graph.facebook.com/v21.0";
+const DEFAULT_IG_ID = "17841433312406265";
 const MAX_ITEMS = 9;
 
 async function getJson(url) {
@@ -38,21 +40,26 @@ async function main() {
     return;
   }
 
-  // Refresh first so the token never runs out while the job keeps running.
-  // A refresh is refused for tokens younger than 24 hours; then use it as is.
-  try {
-    const r = await getJson(
-      `${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`
-    );
-    if (r.access_token) token = r.access_token;
-    console.log(`Token refreshed, valid for ${Math.round((r.expires_in || 0) / 86400)} more days.`);
-  } catch (e) {
-    console.log(`Token refresh skipped: ${e.message}`);
+  const isUnified = token.startsWith("EAA");
+  const base = isUnified ? `${FB_API}/${process.env.IG_ACCOUNT_ID || DEFAULT_IG_ID}` : `${API}/me`;
+
+  if (!isUnified) {
+    // Refresh first so the token never runs out while the job keeps running.
+    // A refresh is refused for tokens younger than 24 hours; then use it as is.
+    try {
+      const r = await getJson(
+        `${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`
+      );
+      if (r.access_token) token = r.access_token;
+      console.log(`Token refreshed, valid for ${Math.round((r.expires_in || 0) / 86400)} more days.`);
+    } catch (e) {
+      console.log(`Token refresh skipped: ${e.message}`);
+    }
   }
 
-  const me = await getJson(`${API}/me?fields=username&access_token=${encodeURIComponent(token)}`);
+  const me = await getJson(`${base}?fields=username&access_token=${encodeURIComponent(token)}`);
   const media = await getJson(
-    `${API}/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=${MAX_ITEMS}&access_token=${encodeURIComponent(token)}`
+    `${base}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=${MAX_ITEMS}&access_token=${encodeURIComponent(token)}`
   );
 
   await mkdir(IMG_DIR, { recursive: true });
