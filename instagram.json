@@ -1,4 +1,78 @@
 {
+  "updatedAt": "2026-12-16T05:06:25.705Z",
   "username": "vet.jpark",
-  "items": []
+  "items": [
+    {
+      "id": "18115079261226326",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg2BvB5q2kS/",
+      "timestamp": "2026-12-12T10:01:07+0000",
+      "caption": "심장약 먹는 우리 강아지, 다른 병원에서 심장 검진받기 전엔 약을 끊어야 할까요? 심장병 B2 단계로 진단받고 피모벤단을 먹고 있다면, 검진을 앞두고 약을 임의로 끊지 말고 평소대로 먹이면서 진료를 받으세요. 피모벤단을 먹기 시작한 뒤 검사해 보면, …",
+      "image": "instagram/18115079261226326.jpg"
+    },
+    {
+      "id": "18117288356264579",
+      "type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgzlKPnoE1A/",
+      "timestamp": "2026-12-11T11:05:17+0000",
+      "caption": "임상수의학 인사이트 26.12.11 B2 단계부터 피모벤단을 먹다가 심부전이 온 개는, 심부전 진단 후 피모벤단을 처음 시작한 개보다 이후 생존기간이 절반 정도였다는 영국 다기관 연구가 나왔다(J Vet Cardiol 2026). 한국 소형견 연구에서…",
+      "image": "instagram/18117288356264579.jpg"
+    },
+    {
+      "id": "17922501795463269",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DguXdwhB6EE/",
+      "timestamp": "2026-12-09T10:37:53+0000",
+      "caption": "초기 신장 질환, 근육량을 늘리면 신장에 도움이 될까? 크레아티닌 수치는 근육량의 영향을 받습니다. 그렇다면 강아지나 고양이가 초기 신장 질환을 진단받았을 때, 근육량을 늘리는 게 신장 질환 관리에도 도움이 될까요? 강아지와 고양이 모두 근육량과 체지…",
+      "image": "instagram/17922501795463269.jpg"
+    },
+    {
+      "id": "18023683814972824",
+      "type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DghjEcHIBUC/",
+      "timestamp": "2026-12-04T11:00:00+0000",
+      "caption": "[임상수의학 인사이트 26년 12월 4일] B2 단계 MMVD에서 승모판 수술(MVR)과 약물치료를 비교한 일본 다기관 후향 코호트를 정리했다. (Takahashi et al., J Vet Cardiol 2026) B2 진단견 262마리(MVR 91,…",
+      "image": "instagram/18023683814972824.jpg"
+    },
+    {
+      "id": "17936905866223602",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgUphY5KIDQ/",
+      "timestamp": "2026-11-29T10:49:32+0000",
+      "caption": "심장이 커졌는데 증상이 없다면, 약을 먹여야 할까? 강아지에서 가장 흔한 심장 질환인 이첨판 판막 질환은 진행 정도에 따라 A, B, C, D 단계로 나뉩니다. 이 중 아직 증상이 없는 B단계는 심장이 커진 정도에 따라 B1과 B2로 구분합니다. B1…",
+      "image": "instagram/17936905866223602.jpg"
+    },
+    {
+      "id": "18115651112229130",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgSFpstKsKU/",
+      "timestamp": "2026-11-28T10:56:51+0000",
+      "caption": "높게 나온 신장 수치, 당일 재검하면 달라질까? 신장 수치가 조금 높게 나왔다면, 같은 날 다시 검사했을 때 정상 범위로 나올 수도 있습니다. 검사 수치는 같은 아이라도 하루 중 조금씩 달라질 수 있습니다. 같은 장비로 검사해도 측정값에 차이가 생길 …",
+      "image": "instagram/18115651112229130.jpg"
+    },
+    {
+      "id": "18137682053509490",
+      "type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DgPw0HnoIhR/",
+      "timestamp": "2026-11-27T13:14:28+0000",
+      "caption": "임상수의학 인사이트 | 2026년 11월 28일 만성장병증(CE) 개 31마리에게 저지방(2.01 g/100 kcal ME) 가수분해 연어단백 처방식을 먹인 전향 연구가 JVIM에 실렸다. 1개월째 74.2%가 반응했고(완전반응 64.5%), 3개월째…",
+      "image": "instagram/18137682053509490.jpg"
+    },
+    {
+      "id": "18474795103141135",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgKdZygKsuX/",
+      "timestamp": "2026-11-25T11:52:56+0000",
+      "caption": "KAVE IS COMMING!",
+      "image": "instagram/18474795103141135.jpg"
+    },
+    {
+      "id": "17990805821881511",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgKWnz0KNRd/",
+      "timestamp": "2026-11-25T10:58:43+0000",
+      "caption": "신장 수치 중 가장 중요한 수치는? 신장 기능을 평가할 때는 크레아티닌과 SDMA를 함께 살펴봅니다. 크레아티닌은 근육량의 영향을 받는 수치입니다. 예를 들어 크레아티닌이 1.5였던 아이가 나이가 들면서 근육량이 많이 줄면, 신장 기능이 좋아지지 않았…",
+      "image": "instagram/17990805821881511.jpg"
+    }
+  ]
 }
