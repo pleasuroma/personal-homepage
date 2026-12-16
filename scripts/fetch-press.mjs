@@ -114,6 +114,54 @@ function isExcluded(title) {
   return EXCLUDE.some((word) => title.includes(word));
 }
 
+// When several outlets cover the same story, show only the 데일리벳 one.
+// Two headlines count as the same story when they were published within
+// DUP_DAYS of each other and share at least DUP_MIN of their character pairs
+// (measured against the shorter headline). The other outlet's item is kept in
+// the archive with "hidden": true and "duplicateOf": <데일리벳 item id>.
+// To show it anyway, set "keep": true on that item.
+const PREFERRED_SOURCE = "데일리벳";
+const DUP_DAYS = 10;
+const DUP_MIN = 0.25;
+
+function bigrams(title) {
+  const s = normalizeTitle(
+    title.replace(/KAHA/gi, "카하").replace(/(한국)?동물병원협회/g, "카하")
+  );
+  const set = new Set();
+  for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+  return set;
+}
+
+function similarity(a, b) {
+  const A = bigrams(a);
+  const B = bigrams(b);
+  if (!A.size || !B.size) return 0;
+  let shared = 0;
+  for (const x of A) if (B.has(x)) shared++;
+  return shared / Math.min(A.size, B.size);
+}
+
+function preferPreferredSource(items) {
+  const preferred = items.filter((it) => it.source === PREFERRED_SOURCE && !it.hidden);
+  let count = 0;
+  for (const it of items) {
+    if (it.source === PREFERRED_SOURCE || it.hidden || it.keep) continue;
+    const t = new Date(it.publishedAt).getTime();
+    const match = preferred.find(
+      (p) =>
+        Math.abs(new Date(p.publishedAt).getTime() - t) <= DUP_DAYS * 864e5 &&
+        similarity(p.title, it.title) >= DUP_MIN
+    );
+    if (match) {
+      it.hidden = true;
+      it.duplicateOf = match.id;
+      count++;
+    }
+  }
+  return count;
+}
+
 async function loadExisting() {
   try {
     const raw = await readFile(OUTPUT_PATH, "utf8");
@@ -162,11 +210,12 @@ async function main() {
   const items = [...existing, ...fresh].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt)
   );
+  const dups = preferPreferredSource(items);
   await writeFile(
     OUTPUT_PATH,
     JSON.stringify({ updatedAt: new Date().toISOString(), items }, null, 2) + "\n"
   );
-  console.log(`Added ${fresh.length} new article(s); ${items.length} in archive.`);
+  console.log(`Added ${fresh.length} new article(s); ${items.length} in archive; hid ${dups} duplicate(s) of ${PREFERRED_SOURCE} articles.`);
 }
 
 main().catch((err) => {

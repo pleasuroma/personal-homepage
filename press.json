@@ -15,7 +15,9 @@
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE90VVdQUjVlbjdXYlpvaTJiUW1DYUxiLW5RVl9LRWRJMVdwRnRXWHFOV1I4bnBDalFzUWMyN3RPZHRjQzlwTU1XZjBBc1NiUU5zQ0lnZDBIT3MtWnp1QXRvOTJES0o?oc=5",
       "source": "뉴스1",
       "publishedAt": "2026-12-10T02:04:49.000Z",
-      "addedAt": "2026-12-15T00:52:55.750Z"
+      "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true,
+      "duplicateOf": "6af7e804c04e"
     },
     {
       "id": "6af7e804c04e",
@@ -80,7 +82,9 @@
       "link": "https://m.news.nate.com/view/20260709n36335",
       "source": "네이트뉴스",
       "publishedAt": "2026-07-09T00:00:00.000Z",
-      "manual": true
+      "manual": true,
+      "hidden": true,
+      "duplicateOf": "318efddf3950"
     },
     {
       "id": "318efddf3950",
@@ -202,7 +206,9 @@
       "link": "https://v.daum.net/v/20250707175631785",
       "source": "다음뉴스",
       "publishedAt": "2025-07-07T00:00:00.000Z",
-      "manual": true
+      "manual": true,
+      "hidden": true,
+      "duplicateOf": "73a3fb6e1912"
     },
     {
       "id": "b441465dd738",
