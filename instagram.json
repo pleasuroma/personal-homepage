@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-12-16T05:06:25.705Z",
+  "updatedAt": "2026-12-17T01:38:59.323Z",
   "username": "vet.jpark",
   "items": [
+    {
+      "id": "17927913846468590",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhAvcAYqrTt/",
+      "timestamp": "2026-12-16T13:46:43+0000",
+      "caption": "심장약 먹는 우리 강아지·고양이, 어떤 아이들이 더 오래 살까요? 심장약을 먹는 아이들 중에서도 좌심방이 작게 유지되는 아이가 있고, 커진 상태로 유지되는 아이가 있습니다. 그렇다면 두 그룹의 장기 예후에도 차이가 있을까요? 좌심방 크기는 예후를 판단…",
+      "image": "instagram/17927913846468590.jpg"
+    },
     {
       "id": "18115079261226326",
       "type": "VIDEO",
@@ -65,14 +73,6 @@
       "timestamp": "2026-11-25T11:52:56+0000",
       "caption": "KAVE IS COMMING!",
       "image": "instagram/18474795103141135.jpg"
-    },
-    {
-      "id": "17990805821881511",
-      "type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgKWnz0KNRd/",
-      "timestamp": "2026-11-25T10:58:43+0000",
-      "caption": "신장 수치 중 가장 중요한 수치는? 신장 기능을 평가할 때는 크레아티닌과 SDMA를 함께 살펴봅니다. 크레아티닌은 근육량의 영향을 받는 수치입니다. 예를 들어 크레아티닌이 1.5였던 아이가 나이가 들면서 근육량이 많이 줄면, 신장 기능이 좋아지지 않았…",
-      "image": "instagram/17990805821881511.jpg"
     }
   ]
 }
