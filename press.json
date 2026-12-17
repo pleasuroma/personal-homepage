@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T00:52:57.077Z",
+  "updatedAt": "2026-12-17T01:51:15.780Z",
   "items": [
     {
       "id": "7ff8e8f8fa59",
@@ -37,12 +37,22 @@
       "hidden": true
     },
     {
+      "id": "e3d35987e2e3",
+      "title": "한국수의내분비협회 KAVE 출범..K-수의내분비 가이드라인 만든다",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JLWU0V2Y0X1FrU0I0ekZhRWc5TUtzSjJaU2F2b2k4ak12ZzhrMXpVQVJPUWRScXFLOGZEc25taGtHMnZ3azdBQk45bnQ5cFZiWmlGUmZCbjlPQQ?oc=5",
+      "source": "데일리벳",
+      "publishedAt": "2026-12-02T01:10:14.000Z",
+      "addedAt": "2026-12-17T01:51:15.772Z"
+    },
+    {
       "id": "bf138f571d65",
       "title": "한국수의내분비협회, 발대식 열어…근거 중심의 진료 기준 만든다",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9KaVZLd3hiLTFQTEJuVk9BSmNkSFE0UFIyX1lhbnBjYnl5Um1RU0hLUmZTVXdSNC0tN2Z1RGI5TXNaVWxVYS1iMmQ2Sk12VjUtUWtSUUJxcW13bW5uQUtseTA1SmU?oc=5",
       "source": "뉴스1",
       "publishedAt": "2026-12-01T08:00:00.000Z",
-      "addedAt": "2026-12-15T00:52:56.866Z"
+      "addedAt": "2026-12-15T00:52:56.866Z",
+      "hidden": true,
+      "duplicateOf": "e3d35987e2e3"
     },
     {
       "id": "224e19c4357c",
@@ -436,6 +446,15 @@
       "source": "데일리벳",
       "publishedAt": "2017-04-07T07:00:00.000Z",
       "addedAt": "2026-12-15T00:52:55.750Z"
+    },
+    {
+      "id": "73ec73c7c891",
+      "title": "전국 수의대 학생실습 공모전 성료, 경북대 최재형 학생 우승",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iQ1N5V1BncmdnSG5fWDlpZ0J2Q01IZVh3Vk55UC1mdmR2dF9HbjRPU1pHM2ctaEZYZjlEWkN0SjduSWV0YWxuNnZSVHMwVEZjTl8wc3dXZ1o?oc=5",
+      "source": "데일리벳",
+      "publishedAt": "2016-03-28T07:00:00.000Z",
+      "addedAt": "2026-12-17T01:51:14.255Z",
+      "hidden": true
     },
     {
       "id": "02e09faaa754",
