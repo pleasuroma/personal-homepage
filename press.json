@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:51:15.780Z",
+  "updatedAt": "2026-12-21T00:33:32.627Z",
   "items": [
     {
       "id": "7ff8e8f8fa59",
@@ -35,6 +35,14 @@
       "publishedAt": "2026-12-08T23:55:00.000Z",
       "addedAt": "2026-12-15T00:52:56.235Z",
       "hidden": true
+    },
+    {
+      "id": "8296bdcaf431",
+      "title": "‘새로운 연자 발굴 방식 통했다’ KAHA Call for Speaker에 22명 지원",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE44TV9tYUI0T1RkWUZ3T1NDMUljYVIxU0NTaFN5bFN5aERGTkVUOGs2YTVzSGlwNU5ENnVBVE9oVnJvMl9uRDh0cWVldGNHVUQ3dFFXbVRnUWhKZw?oc=5",
+      "source": "데일리벳",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "addedAt": "2026-12-21T00:33:31.768Z"
     },
     {
       "id": "e3d35987e2e3",
@@ -253,6 +261,15 @@
       "source": "세계비즈",
       "publishedAt": "2024-11-25T08:00:00.000Z",
       "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
+    },
+    {
+      "id": "4cdc89993061",
+      "title": "국가봉사동물 은퇴견 입양 가정에 의료비·사료비 등 지원",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YM0ZCOXEzaDZyc2Q2T01Rbk9oMThQeTBQak52MlliTTNqcXdrTTVuYjdLdEpvbXZEYksxa3IyZHVrYllvejVuencyai1lX2Q5emxfNWFvTHg3dw?oc=5",
+      "source": "농민신문",
+      "publishedAt": "2024-11-25T08:00:00.000Z",
+      "addedAt": "2026-12-21T00:33:31.768Z",
       "hidden": true
     },
     {
