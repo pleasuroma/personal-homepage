@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:38:05.746Z",
+  "updatedAt": "2026-12-28T01:26:39.387Z",
   "items": [
     {
       "id": "7ff8e8f8fa59",
@@ -410,6 +410,15 @@
       "source": "데일리벳",
       "publishedAt": "2020-07-07T01:36:33.000Z",
       "addedAt": "2026-12-15T00:52:55.750Z",
+      "hidden": true
+    },
+    {
+      "id": "0a64daa4b92d",
+      "title": "`반려동물장례 서비스 전문성 높이자` 건국대·한국동물장례협회 MOU",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5MYVVwbFhsdmY5czB0ejlFTzdseVc1OFFtYnJuZ1VOOUVpN2M3Z3hZd3MwMVBtQzlkMlo1N01TRnNUc0tjZ05BLW5SeDluNFpDVUY0YTRrOERGUQ?oc=5",
+      "source": "데일리벳",
+      "publishedAt": "2020-04-27T07:00:00.000Z",
+      "addedAt": "2026-12-28T01:26:38.506Z",
       "hidden": true
     },
     {
