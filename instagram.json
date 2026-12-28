@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-24T00:58:18.030Z",
+  "updatedAt": "2026-12-28T00:21:43.810Z",
   "username": "vet.jpark",
   "items": [
+    {
+      "id": "18138619331477645",
+      "type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DhaNqi3EmDJ/",
+      "timestamp": "2026-12-26T11:10:22+0000",
+      "caption": "임상수의학 인사이트. 26.12.26. 개 아토피피부염 치료 가이드라인이 11년 만에 전면 개정됐다. ICADA가 2015년 이후 처음 내놓은 개정판이다. 1편은 치료의 틀이 어떻게 바뀌었는지 정리했다. 가장 큰 변화는 급성 악화·만성 병변·재발 예방…",
+      "image": "instagram/18138619331477645.jpg"
+    },
+    {
+      "id": "17964031140015758",
+      "type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/DhX13YTICYU/",
+      "timestamp": "2026-12-25T13:03:55+0000",
+      "caption": "안녕하세요! 박정훈 원장님과 함께하는 🐰 PD입니다. 올 한 해 원장님 영상을 봐주시고 따뜻한 관심을 보내주셔서 감사합니다. 우리 아이를 더 잘 돌보고 싶은 마음으로 보내주신 질문과 댓글 하나하나가 저희에게도 참 큰 힘이 되었어요. 그래서 이번 크리…",
+      "image": "instagram/17964031140015758.jpg"
+    },
     {
       "id": "17915736726309088",
       "type": "VIDEO",
@@ -57,22 +73,6 @@
       "timestamp": "2026-12-09T10:37:53+0000",
       "caption": "초기 신장 질환, 근육량을 늘리면 신장에 도움이 될까? 크레아티닌 수치는 근육량의 영향을 받습니다. 그렇다면 강아지나 고양이가 초기 신장 질환을 진단받았을 때, 근육량을 늘리는 게 신장 질환 관리에도 도움이 될까요? 강아지와 고양이 모두 근육량과 체지…",
       "image": "instagram/17922501795463269.jpg"
-    },
-    {
-      "id": "18023683814972824",
-      "type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DghjEcHIBUC/",
-      "timestamp": "2026-12-04T11:00:00+0000",
-      "caption": "[임상수의학 인사이트 26년 12월 4일] B2 단계 MMVD에서 승모판 수술(MVR)과 약물치료를 비교한 일본 다기관 후향 코호트를 정리했다. (Takahashi et al., J Vet Cardiol 2026) B2 진단견 262마리(MVR 91,…",
-      "image": "instagram/18023683814972824.jpg"
-    },
-    {
-      "id": "17936905866223602",
-      "type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgUphY5KIDQ/",
-      "timestamp": "2026-11-29T10:49:32+0000",
-      "caption": "심장이 커졌는데 증상이 없다면, 약을 먹여야 할까? 강아지에서 가장 흔한 심장 질환인 이첨판 판막 질환은 진행 정도에 따라 A, B, C, D 단계로 나뉩니다. 이 중 아직 증상이 없는 B단계는 심장이 커진 정도에 따라 B1과 B2로 구분합니다. B1…",
-      "image": "instagram/17936905866223602.jpg"
     }
   ]
 }
