@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:26:39.387Z",
+  "updatedAt": "2026-12-31T01:48:47.858Z",
   "items": [
     {
       "id": "7ff8e8f8fa59",
@@ -357,6 +357,15 @@
       "source": "데일리벳",
       "publishedAt": "2022-03-30T07:00:00.000Z",
       "addedAt": "2026-12-15T00:52:56.235Z",
+      "hidden": true
+    },
+    {
+      "id": "de4ab448c799",
+      "title": "‘저소득층 `반려동물 장례` 지원 추진…서울시-동물장례협회-21그램그룹 협약",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA2REdsY2tOd185b0lodWJ6ZzVHeF9FLTJIWWRMNFdlZ1hQT0ZxQmhzeVQwYlk0MGl2alJDX0hYSXlQRzdBaHVTeGFEUVVwZHAyd0Y5S3g2bw?oc=5",
+      "source": "분야별 정보",
+      "publishedAt": "2022-03-30T07:00:00.000Z",
+      "addedAt": "2026-12-31T01:48:46.973Z",
       "hidden": true
     },
     {
